@@ -1,0 +1,159 @@
+{
+  "mode": "FULL",
+  "cfg_hash": "e00a4ce782",
+  "best": {
+    "LSTM_h10": {
+      "hp": {
+        "optimizer": "AdamW",
+        "lr": 0.00016149614799999194,
+        "batch_size": 64,
+        "hidden_size": 64,
+        "num_layers": 2,
+        "dropout": 0.022365193103931248,
+        "weight_decay": 0.0002550298070162893,
+        "tcn_channels": 64,
+        "tcn_levels": 5,
+        "tcn_kernel": 3
+      },
+      "val_rmse_c": 1.4286377670113937,
+      "n_trials": 12,
+      "tuned_on_variant": "B"
+    },
+    "GRU_h10": {
+      "hp": {
+        "optimizer": "AdamW",
+        "lr": 0.00014433402406338895,
+        "batch_size": 256,
+        "hidden_size": 128,
+        "num_layers": 1,
+        "dropout": 0.1909231233791341,
+        "weight_decay": 1.2424747083660194e-06,
+        "tcn_channels": 64,
+        "tcn_levels": 5,
+        "tcn_kernel": 3
+      },
+      "val_rmse_c": 1.4528578181897045,
+      "n_trials": 12,
+      "tuned_on_variant": "B"
+    },
+    "TCN_h10": {
+      "hp": {
+        "optimizer": "AdamW",
+        "lr": 0.00017254746863266948,
+        "batch_size": 256,
+        "hidden_size": 64,
+        "num_layers": 1,
+        "dropout": 0.0893683185201826,
+        "weight_decay": 0.0004203270945139001,
+        "tcn_channels": 32,
+        "tcn_levels": 5,
+        "tcn_kernel": 3
+      },
+      "val_rmse_c": 1.4366327400581551,
+      "n_trials": 12,
+      "tuned_on_variant": "B"
+    },
+    "LSTM_h30": {
+      "hp": {
+        "optimizer": "AdamW",
+        "lr": 0.00045356596367411133,
+        "batch_size": 256,
+        "hidden_size": 64,
+        "num_layers": 2,
+        "dropout": 0.048681407071877084,
+        "weight_decay": 2.6181934264715405e-06,
+        "tcn_channels": 64,
+        "tcn_levels": 5,
+        "tcn_kernel": 3
+      },
+      "val_rmse_c": 1.7223355388645287,
+      "n_trials": 12,
+      "tuned_on_variant": "B"
+    },
+    "GRU_h30": {
+      "hp": {
+        "optimizer": "AdamW",
+        "lr": 0.00016149614799999194,
+        "batch_size": 64,
+        "hidden_size": 64,
+        "num_layers": 2,
+        "dropout": 0.022365193103931248,
+        "weight_decay": 0.0002550298070162893,
+        "tcn_channels": 64,
+        "tcn_levels": 5,
+        "tcn_kernel": 3
+      },
+      "val_rmse_c": 1.74351813934135,
+      "n_trials": 12,
+      "tuned_on_variant": "B"
+    },
+    "TCN_h30": {
+      "hp": {
+        "optimizer": "AdamW",
+        "lr": 0.000986920120567872,
+        "batch_size": 256,
+        "hidden_size": 64,
+        "num_layers": 1,
+        "dropout": 0.08526112296834157,
+        "weight_decay": 0.0003843116614574693,
+        "tcn_channels": 32,
+        "tcn_levels": 3,
+        "tcn_kernel": 3
+      },
+      "val_rmse_c": 1.750081068698366,
+      "n_trials": 12,
+      "tuned_on_variant": "B"
+    },
+    "LSTM_h60": {
+      "hp": {
+        "optimizer": "AdamW",
+        "lr": 0.0003574712922600243,
+        "batch_size": 64,
+        "hidden_size": 64,
+        "num_layers": 1,
+        "dropout": 0.21959818254342153,
+        "weight_decay": 0.0007114476009343421,
+        "tcn_channels": 64,
+        "tcn_levels": 5,
+        "tcn_kernel": 3
+      },
+      "val_rmse_c": 1.947987968455446,
+      "n_trials": 12,
+      "tuned_on_variant": "B"
+    },
+    "GRU_h60": {
+      "hp": {
+        "optimizer": "AdamW",
+        "lr": 0.00027010527749605503,
+        "batch_size": 64,
+        "hidden_size": 128,
+        "num_layers": 1,
+        "dropout": 0.13682099526511077,
+        "weight_decay": 1.2562773503807034e-05,
+        "tcn_channels": 64,
+        "tcn_levels": 5,
+        "tcn_kernel": 3
+      },
+      "val_rmse_c": 1.9631783393218414,
+      "n_trials": 12,
+      "tuned_on_variant": "B"
+    },
+    "TCN_h60": {
+      "hp": {
+        "optimizer": "AdamW",
+        "lr": 0.0003350441037295164,
+        "batch_size": 128,
+        "hidden_size": 64,
+        "num_layers": 1,
+        "dropout": 0.16660818340150357,
+        "weight_decay": 1.7779882390510955e-06,
+        "tcn_channels": 64,
+        "tcn_levels": 6,
+        "tcn_kernel": 3
+      },
+      "val_rmse_c": 1.958169778694351,
+      "n_trials": 12,
+      "tuned_on_variant": "B"
+    }
+  }
+}

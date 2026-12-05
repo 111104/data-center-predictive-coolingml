@@ -1,0 +1,4 @@
+split,jobs,jobs_1gpu,jobs_multi_gpu,first_start,last_end,windows,pct_idle,pct_moderate,pct_high,pct_stable,pct_transitional,pct_windows_multi_gpu,target_mean,target_std
+train,167,151,16,2021-02-10 19:14:55,2021-08-04 18:28:21,145573,25.1,61.1,13.8,80.0,20.0,11.9,88.93,65.99
+val,36,31,5,2021-08-05 21:59:23,2021-09-19 07:14:37,25767,22.3,63.2,14.5,74.9,25.1,14.9,106.56,78.58
+test,37,25,12,2021-09-20 00:13:36,2021-10-01 15:01:00,24648,34.3,28.3,37.4,92.8,7.2,22.4,87.43,56.58

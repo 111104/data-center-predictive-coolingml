@@ -1,0 +1,23 @@
+{
+  "run_mode": "FULL",
+  "cfg_hash": "5cf3b6826b",
+  "local_mirror_used": false,
+  "all_rows_same_mode_and_cfg": true,
+  "expected_number_of_runs": true,
+  "seeds_per_deep_model": true,
+  "early_stopping_on_validation_best_epoch_matches": true,
+  "best_checkpoints_saved_with_cfg_hash": true,
+  "runs_use_selected_hyperparameters": true,
+  "hp_tuned_by_optuna_on_validation": true,
+  "tuning_objective": "min validation RMSE of the change (train_deep never receives test labels in tuning)",
+  "ridge_alpha_selection": "validation MAE",
+  "scaler_fit_only_train": true,
+  "leakage_checks_passed": true,
+  "outputs_namespaced_by_cfg_hash": {
+    "checkpoints": "/content/drive/MyDrive/IEEE_DG2027/M1_MIT_SuperCloud/checkpoints/FULL/5cf3b6826b",
+    "runs": "/content/drive/MyDrive/IEEE_DG2027/M1_MIT_SuperCloud/logs/FULL/5cf3b6826b/runs",
+    "optuna_db": "optuna_5cf3b6826b.db"
+  },
+  "test_metrics_are_FULL": true,
+  "ALL_PROTOCOL_CHECKS_PASSED": true
+}

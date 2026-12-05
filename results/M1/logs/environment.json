@@ -1,0 +1,20 @@
+{
+  "python": "3.13.16",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "torch": "2.14.1+cu130",
+  "cuda_available": true,
+  "cuda_version": "13.0",
+  "device": "cuda",
+  "gpu_name": "Tesla T4",
+  "gpu_memory_GB": 15.64,
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "torch": "2.14.1+cu130",
+    "matplotlib": "3.10.0",
+    "optuna": "5.1.0",
+    "requests": "2.32.4"
+  },
+  "nvidia_smi": "Tesla T4, 580.82.07, 15360 MiB"
+}

@@ -1,0 +1,38 @@
+{
+  "run_mode": "FULL",
+  "cfg_hash": "e00a4ce782",
+  "raw_file": "/content/drive/MyDrive/IEEE_DG2027/M2_Frontier/data/raw/Frontier HPC & Facility Data.xlsx",
+  "raw_md5": "f1832f7215e529f12f38d4087620d6e2",
+  "raw_md5_is_official_figshare_v4": true,
+  "finished_runs_on_drive": 171,
+  "runs_without_prediction_file": [],
+  "saved_y_true_equals_real_target_max_abs_diff": 4.9999999980343546e-06,
+  "persistence_equals_value_at_origin": true,
+  "n_prediction_rows": 1341351,
+  "n_test_windows_per_horizon": {
+    "10": 8767,
+    "30": 8767,
+    "60": 8767
+  },
+  "definitions": {
+    "time_gaps": {
+      "definition": "maximal runs of missing 10-min grid steps (all target-loop temperatures and flows absent)",
+      "n_runs": 51,
+      "missing_steps": 2691,
+      "equivalent_raw": "raw timestamp step > 10 min (tolerance 1 s)",
+      "n_raw_steps": 51
+    },
+    "stops": {
+      "definition": "flow of a target loop < 5% of its median, or total flow < 5% of median, or IT power <= 0",
+      "n_periods": 1,
+      "n_records": 125,
+      "first": "2023-04-01 08:10:00",
+      "last": "2023-04-02 04:50:00"
+    },
+    "target_jumps": {
+      "definition": "|y(t) - y(t-1)| > 5 °C between two consecutive measured 10-min samples of the flow-weighted return temperature",
+      "n": 2084
+    }
+  },
+  "reference_135_reproduced": false
+}

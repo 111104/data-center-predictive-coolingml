@@ -1,0 +1,131 @@
+{
+  "persistence_by_split": [
+    {
+      "horizon_min": 1,
+      "split": "train",
+      "MAE_W": 4.61,
+      "RMSE_W": 15.583,
+      "median_abs_W": 0.541,
+      "share_abs_lt_1W": 0.592,
+      "n": 145573
+    },
+    {
+      "horizon_min": 1,
+      "split": "val",
+      "MAE_W": 8.039,
+      "RMSE_W": 22.538,
+      "median_abs_W": 0.662,
+      "share_abs_lt_1W": 0.555,
+      "n": 25767
+    },
+    {
+      "horizon_min": 1,
+      "split": "test",
+      "MAE_W": 2.066,
+      "RMSE_W": 8.406,
+      "median_abs_W": 0.168,
+      "share_abs_lt_1W": 0.769,
+      "n": 24648
+    },
+    {
+      "horizon_min": 5,
+      "split": "train",
+      "MAE_W": 5.042,
+      "RMSE_W": 14.442,
+      "median_abs_W": 0.672,
+      "share_abs_lt_1W": 0.56,
+      "n": 145573
+    },
+    {
+      "horizon_min": 5,
+      "split": "val",
+      "MAE_W": 5.545,
+      "RMSE_W": 15.645,
+      "median_abs_W": 0.734,
+      "share_abs_lt_1W": 0.548,
+      "n": 25767
+    },
+    {
+      "horizon_min": 5,
+      "split": "test",
+      "MAE_W": 3.234,
+      "RMSE_W": 12.843,
+      "median_abs_W": 0.222,
+      "share_abs_lt_1W": 0.751,
+      "n": 24648
+    },
+    {
+      "horizon_min": 10,
+      "split": "train",
+      "MAE_W": 5.927,
+      "RMSE_W": 16.423,
+      "median_abs_W": 0.76,
+      "share_abs_lt_1W": 0.541,
+      "n": 145573
+    },
+    {
+      "horizon_min": 10,
+      "split": "val",
+      "MAE_W": 6.87,
+      "RMSE_W": 19.213,
+      "median_abs_W": 0.827,
+      "share_abs_lt_1W": 0.529,
+      "n": 25767
+    },
+    {
+      "horizon_min": 10,
+      "split": "test",
+      "MAE_W": 2.803,
+      "RMSE_W": 11.339,
+      "median_abs_W": 0.265,
+      "share_abs_lt_1W": 0.736,
+      "n": 24648
+    }
+  ],
+  "test_MAE_P10_minus_P5_W": -0.4308810613437195,
+  "test_jobs": 37,
+  "test_jobs_MAE10_lt_MAE5": 7,
+  "top3_jobs_share_of_difference": 1.5679840744327564,
+  "all_jobs": 239,
+  "jobs_D10_lt_D5": 43,
+  "jobs_acf10_gt_acf5": 47,
+  "jobs_periodic_confirmed": 19,
+  "test_jobs_periodic_confirmed": 3,
+  "periods_confirmed_min": [
+    2.0,
+    2.0,
+    2.1,
+    2.1,
+    2.4,
+    2.4,
+    2.5,
+    2.5,
+    2.8,
+    3.1,
+    3.1,
+    3.7,
+    3.9,
+    5.0,
+    5.0,
+    5.0,
+    5.1,
+    5.3,
+    5.9
+  ],
+  "median_acf_all_jobs": {
+    "1.0min": 0.6717268145312721,
+    "5.0min": 0.29435732490883754,
+    "10.0min": 0.2087488435136937,
+    "15.0min": 0.16339083407389973,
+    "20.0min": 0.1445998455830956,
+    "30.0min": 0.0510408774082491
+  },
+  "median_acf_test_jobs": {
+    "1.0min": 0.4733262725735701,
+    "5.0min": 0.1808579151280799,
+    "10.0min": 0.19152111595261267,
+    "15.0min": 0.09887503227116179,
+    "20.0min": 0.02398001019327333,
+    "30.0min": -0.0001648031002612079
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "cfg_hash": "e00a4ce782",
+  "data_hash": "9a58a97512",
+  "saved_at": "20261203_110256",
+  "config": {
+    "project": "IEEE_DG2027 / M2_Frontier",
+    "notebook": "M2_Frontier_Research_FromScratch.ipynb",
+    "notebook_version": "1.0.0",
+    "run_mode": "FULL",
+    "dataset": {
+      "doi": "10.6084/m9.figshare.24391240.v4",
+      "figshare_article_id": 24391240,
+      "figshare_version": 4,
+      "file_id": 47812750,
+      "file_name": "Frontier HPC & Facility Data.xlsx",
+      "md5": "f1832f7215e529f12f38d4087620d6e2",
+      "download_url": "https://ndownloader.figshare.com/files/47812750",
+      "api_url": "https://api.figshare.com/v2/articles/24391240/versions/4",
+      "license": "CC BY 4.0",
+      "citation": "Sun et al. (2024), Energy Dataset of Frontier Supercomputer for Waste Heat Recovery; Frontier HPC & Facility Data, figshare, doi:10.6084/m9.figshare.24391240.v4"
+    },
+    "columns": {
+      "manual_map": {
+        "it_power": "Frontier Compute Power [(MW)]",
+        "loops": {
+          "subloop1": {
+            "supply": "Overall Coolant Supply Temp [(deg C)]",
+            "return": "SubLoop1-Coolant Return Temp [(deg C)]",
+            "flow": "SubLoop1-Coolant FLow [(gpm)]"
+          },
+          "subloop2": {
+            "supply": "Overall Coolant Supply Temp [(deg C)]",
+            "return": "SubLoop2-Coolant Return Temp [(deg C)]",
+            "flow": "SubLoop2-Coolant FLow [(gpm)]"
+          },
+          "subloop3": {
+            "supply": "Overall Coolant Supply Temp [(deg C)]",
+            "return": "SubLoop3-Coolant Return Temp [(deg C)]",
+            "flow": "SubLoop3-Coolant FLow [(gpm)]"
+          }
+        }
+      },
+      "target_loops": [
+        "subloop1",
+        "subloop2",
+        "subloop3"
+      ],
+      "reference_return_column": "Overall-average Coolant Return Temp [(deg C)]",
+      "strict": true
+    },
+    "units": {
+      "temperature": "auto",
+      "auto_f_threshold_median": 55.0
+    },
+    "reference_checks": {
+      "hard_discontinuities": 135,
+      "subloop2_peak_return_c": 65.87
+    },
+    "cleaning": {
+      "plausible_temp_c": [
+        0.0,
+        100.0
+      ],
+      "max_ffill_steps": 2,
+      "gap_factor": 1.5,
+      "temp_jump_c_per_step": 5.0,
+      "flow_jump_rel": 0.5,
+      "stuck_hours": 6.0,
+      "min_flow_frac_of_median": 0.05,
+      "discontinuity_policy": "flag_only"
+    },
+    "task": {
+      "horizons_min": [
+        10,
+        30,
+        60
+      ],
+      "lookback_min": 120,
+      "resample_min": null,
+      "target_mode": "delta",
+      "common_origins_across_horizons": true,
+      "ridge_lags_min": [
+        0,
+        10,
+        20,
+        30,
+        60,
+        90,
+        120
+      ]
+    },
+    "split": {
+      "preferred_year": 2023,
+      "train_end": "2023-08-31 23:59:59",
+      "val_end": "2023-10-31 23:59:59",
+      "fallback_fractions": [
+        0.67,
+        0.165,
+        0.165
+      ]
+    },
+    "variants": [
+      "A",
+      "B",
+      "C"
+    ],
+    "models": [
+      "Persistence",
+      "Ridge",
+      "LSTM",
+      "GRU",
+      "TCN"
+    ],
+    "default_hp": {
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "batch_size": 64,
+      "hidden_size": 64,
+      "num_layers": 1,
+      "dropout": 0.1,
+      "weight_decay": 0.0001,
+      "tcn_channels": 64,
+      "tcn_levels": 5,
+      "tcn_kernel": 3
+    },
+    "train": {
+      "grad_clip": 1.0,
+      "scheduler": "plateau",
+      "loss": "huber",
+      "huber_delta": 1.0,
+      "sched_factor": 0.5,
+      "sched_patience": 3,
+      "min_lr": 1e-06,
+      "eval_batch_size": 4096,
+      "latency_reps": 200,
+      "latency_warmup": 20
+    },
+    "search": {
+      "lr": [
+        0.0001,
+        0.003
+      ],
+      "weight_decay": [
+        1e-06,
+        0.001
+      ],
+      "dropout": [
+        0.0,
+        0.3
+      ],
+      "hidden_size": [
+        32,
+        64,
+        128
+      ],
+      "num_layers": [
+        1,
+        2
+      ],
+      "batch_size": [
+        64,
+        128,
+        256
+      ],
+      "tcn_channels": [
+        32,
+        64,
+        128
+      ],
+      "tcn_levels": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "tcn_kernel": [
+        2,
+        3,
+        5
+      ],
+      "sampler_seed": 42,
+      "tune_variant": "B"
+    },
+    "modes": {
+      "SMOKE": {
+        "max_epochs": 2,
+        "patience": 2,
+        "seeds": [
+          0
+        ],
+        "n_trials": 0,
+        "max_windows": {
+          "train": 2048,
+          "val": 512,
+          "test": 512
+        },
+        "variants": [
+          "A",
+          "B",
+          "C"
+        ],
+        "horizons_min": [
+          10,
+          30,
+          60
+        ],
+        "optimizer_comparison": false
+      },
+      "PILOT": {
+        "max_epochs": 15,
+        "patience": 5,
+        "seeds": [
+          0
+        ],
+        "n_trials": 0,
+        "max_windows": null,
+        "variants": [
+          "A",
+          "B",
+          "C"
+        ],
+        "horizons_min": [
+          10,
+          30,
+          60
+        ],
+        "optimizer_comparison": false
+      },
+      "FULL": {
+        "max_epochs": 50,
+        "patience": 8,
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n_trials": 12,
+        "tune_max_epochs": 20,
+        "tune_patience": 5,
+        "max_windows": null,
+        "variants": [
+          "A",
+          "B",
+          "C"
+        ],
+        "horizons_min": [
+          10,
+          30,
+          60
+        ],
+        "optimizer_comparison": true,
+        "optimizer_comparison_seeds": [
+          0,
+          1,
+          2
+        ],
+        "optimizer_comparison_horizon": 30
+      }
+    }
+  }
+}

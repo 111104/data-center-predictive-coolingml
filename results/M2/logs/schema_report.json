@@ -1,0 +1,333 @@
+{
+  "file": "Frontier HPC & Facility Data.xlsx",
+  "md5": "f1832f7215e529f12f38d4087620d6e2",
+  "sheets": {
+    "Readme": {
+      "raw_shape": [
+        28,
+        5
+      ],
+      "header_row": null,
+      "status": "no tabular header detected (skipped)"
+    },
+    "Frontier2023": {
+      "raw_shape": [
+        49871,
+        18
+      ],
+      "header_row": 0,
+      "units_row": 1,
+      "first_data_row": 2,
+      "shape": [
+        49869,
+        18
+      ],
+      "columns": {
+        "Date/Time [TimeStamp]": {
+          "pandas_dtype": "object",
+          "python_types": [
+            "datetime"
+          ],
+          "n_null": 0,
+          "numeric_fraction": 0.0,
+          "non_numeric_examples": [
+            "2023-01-01 00:00:00",
+            "2023-01-01 00:10:00",
+            "2023-01-01 00:20:00",
+            "2023-01-01 00:30:00",
+            "2023-01-01 00:40:00"
+          ],
+          "min": null,
+          "max": null,
+          "first_values": [
+            "2023-01-01 00:00:00",
+            "2023-01-01 00:10:00",
+            "2023-01-01 00:20:00"
+          ]
+        },
+        "SubLoop1-Coolant Return Temp [(deg C)]": {
+          "pandas_dtype": "object",
+          "python_types": [
+            "float",
+            "int"
+          ],
+          "n_null": 0,
+          "numeric_fraction": 1.0,
+          "non_numeric_examples": [],
+          "min": 7.277777777777778,
+          "max": 44.72222222222222,
+          "first_values": [
+            "19.8888888888889",
+            "22.944444444444443",
+            "21.999999999999996"
+          ]
+        },
+        "SubLoop1-Coolant FLow [(gpm)]": {
+          "pandas_dtype": "object",
+          "python_types": [
+            "float",
+            "int"
+          ],
+          "n_null": 0,
+          "numeric_fraction": 1.0,
+          "non_numeric_examples": [],
+          "min": 0.0,
+          "max": 2965.6008,
+          "first_values": [
+            "844.8",
+            "746.4",
+            "823.2"
+          ]
+        },
+        "SubLoop2-Coolant Return Temp [(deg C)]": {
+          "pandas_dtype": "object",
+          "python_types": [
+            "float",
+            "int"
+          ],
+          "n_null": 0,
+          "numeric_fraction": 1.0,
+          "non_numeric_examples": [],
+          "min": 7.222222222222222,
+          "max": 65.87038888888888,
+          "first_values": [
+            "20.38888888888889",
+            "23.833333333333336",
+            "22.444444444444446"
+          ]
+        },
+        "SubLoop2-Coolant FLow [(gpm)]": {
+          "pandas_dtype": "object",
+          "python_types": [
+            "float",
+            "int"
+          ],
+          "n_null": 0,
+          "numeric_fraction": 1.0,
+          "non_numeric_examples": [],
+          "min": 0.0,
+          "max": 1670.4,
+          "first_values": [
+            "888",
+            "787.2",
+            "859.2"
+          ]
+        },
+        "SubLoop3-Coolant Return Temp [(deg C)]": {
+          "pandas_dtype": "object",
+          "python_types": [
+            "float",
+            "int"
+          ],
+          "n_null": 0,
+          "numeric_fraction": 1.0,
+          "non_numeric_examples": [],
+          "min": 7.666666666666665,
+          "max": 47.5,
+          "first_values": [
+            "37.5",
+            "36.44444444444444",
+            "37.77777777777778"
+          ]
+        },
+        "SubLoop3-Coolant FLow [(gpm)]": {
+          "pandas_dtype": "object",
+          "python_types": [
+            "float",
+            "int"
+          ],
+          "n_null": 0,
+          "numeric_fraction": 1.0,
+          "non_numeric_examples": [],
+          "min": 0.0,
+          "max": 3403.2,
+          "first_values": [
+            "1644",
+            "1430.4",
+            "1600.8"
+          ]
+        },
+        "Overall-average Coolant Return Temp [(deg C)]": {
+          "pandas_dtype": "object",
+          "python_types": [
+            "float"
+          ],
+          "n_null": 122,
+          "numeric_fraction": 0.9976,
+          "non_numeric_examples": [],
+          "min": 7.650659133709981,
+          "max": 45.62170542635659,
+          "first_values": [
+            "28.59436942272763",
+            "29.69550157444894",
+            "29.809129304743344"
+          ]
+        },
+        "Overall Coolant Supply Temp [(deg C)]": {
+          "pandas_dtype": "object",
+          "python_types": [
+            "float",
+            "int"
+          ],
+          "n_null": 0,
+          "numeric_fraction": 1.0,
+          "non_numeric_examples": [],
+          "min": 7.277777777777778,
+          "max": 33.55555555555556,
+          "first_values": [
+            "16.27777777777778",
+            "16.72222222222222",
+            "18.666666666666664"
+          ]
+        },
+        "Overall Coolant FLow [(gpm)]": {
+          "pandas_dtype": "object",
+          "python_types": [
+            "float",
+            "int"
+          ],
+          "n_null": 0,
+          "numeric_fraction": 1.0,
+          "non_numeric_examples": [],
+          "min": 0.0,
+          "max": 6364.8,
+          "first_values": [
+            "3376.8",
+            "2964",
+            "3283.2"
+          ]
+        },
+        "SubLoop1_WasteHeat [(MW)]": {
+          "pandas_dtype": "object",
+          "python_types": [
+            "float",
+            "int"
+          ],
+          "n_null": 0,
+          "numeric_fraction": 1.0,
+          "non_numeric_examples": [],
+          "min": 0.0,
+          "max": 7.326267744109332,
+          "first_values": [
+            "0.7139754844444465",
+            "1.0869403004444445",
+            "0.6422034733333332"
+          ]
+        },
+        "SubLoop2_WasteHeat [(MW)]": {
+          "pandas_dtype": "object",
+          "python_types": [
+            "float",
+            "int"
+          ],
+          "n_null": 0,
+          "numeric_fraction": 1.0,
+          "non_numeric_examples": [],
+          "min": 0.0,
+          "max": 6.629237408888888,
+          "first_values": [
+            "0.8543989844444444",
+            "1.3101200497777785",
+            "0.7596599297777786"
+          ]
+        },
+        "SubLoop3_WasteHeat [(MW)]": {
+          "pandas_dtype": "object",
+          "python_types": [
+            "float"
+          ],
+          "n_null": 0,
+          "numeric_fraction": 1.0,
+          "non_numeric_examples": [],
+          "min": 0.0,
+          "max": 14.241813780444444,
+          "first_values": [
+            "8.16547049888889",
+            "6.602400917777778",
+            "7.159975828444445"
+          ]
+        },
+        "Overall_WasteHeat [(MW)]": {
+          "pandas_dtype": "object",
+          "python_types": [
+            "float"
+          ],
+          "n_null": 0,
+          "numeric_fraction": 1.0,
+          "non_numeric_examples": [],
+          "min": 0.0,
+          "max": 26.335272831777782,
+          "first_values": [
+            "9.733844967777781",
+            "8.999461268000001",
+            "8.561839231555556"
+          ]
+        },
+        "Frontier Compute Power [(MW)]": {
+          "pandas_dtype": "object",
+          "python_types": [
+            "float"
+          ],
+          "n_null": 0,
+          "numeric_fraction": 1.0,
+          "non_numeric_examples": [],
+          "min": 0.7649,
+          "max": 27.699,
+          "first_values": [
+            "11.168",
+            "11.168",
+            "11.464"
+          ]
+        },
+        "Frontier Facility accessory Power [(MW)]": {
+          "pandas_dtype": "object",
+          "python_types": [
+            "float"
+          ],
+          "n_null": 0,
+          "numeric_fraction": 1.0,
+          "non_numeric_examples": [],
+          "min": 0.104,
+          "max": 1.123,
+          "first_values": [
+            "0.6011",
+            "0.6011",
+            "0.6429"
+          ]
+        },
+        "Frontier Total Power [(MW)]": {
+          "pandas_dtype": "object",
+          "python_types": [
+            "float"
+          ],
+          "n_null": 0,
+          "numeric_fraction": 1.0,
+          "non_numeric_examples": [],
+          "min": 0.9534000000000001,
+          "max": 28.4924,
+          "first_values": [
+            "11.7691",
+            "11.7691",
+            "12.1069"
+          ]
+        },
+        "Power Usage Effectiveness [-]": {
+          "pandas_dtype": "object",
+          "python_types": [
+            "float"
+          ],
+          "n_null": 0,
+          "numeric_fraction": 1.0,
+          "non_numeric_examples": [],
+          "min": 1.0228895855635418,
+          "max": 1.534533474526415,
+          "first_values": [
+            "1.053823424068768",
+            "1.053823424068768",
+            "1.056079902302861"
+          ]
+        }
+      }
+    }
+  }
+}

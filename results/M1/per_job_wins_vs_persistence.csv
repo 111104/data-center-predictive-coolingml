@@ -1,0 +1,13 @@
+horizon_min,model,jobs,jobs_where_RMSE_below_persistence
+1,GRU,37,18
+1,LSTM,37,19
+1,Ridge,37,18
+1,TCN,37,16
+5,GRU,37,24
+5,LSTM,37,20
+5,Ridge,37,22
+5,TCN,37,18
+10,GRU,37,18
+10,LSTM,37,16
+10,Ridge,37,19
+10,TCN,37,17

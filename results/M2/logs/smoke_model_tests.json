@@ -1,0 +1,114 @@
+{
+  "mode": "FULL",
+  "env": {
+    "torch": "2.14.1+cu130",
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "device": "cuda",
+    "gpu_name": "Tesla T4",
+    "gpu_memory_GB": 15.64
+  },
+  "shape_LSTM_A": {
+    "input": [
+      8,
+      12,
+      20
+    ],
+    "output": [
+      8
+    ],
+    "params": 26241
+  },
+  "shape_GRU_A": {
+    "input": [
+      8,
+      12,
+      20
+    ],
+    "output": [
+      8
+    ],
+    "params": 20737
+  },
+  "shape_TCN_A": {
+    "input": [
+      8,
+      12,
+      20
+    ],
+    "output": [
+      8
+    ],
+    "params": 120641
+  },
+  "shape_LSTM_B": {
+    "input": [
+      8,
+      12,
+      21
+    ],
+    "output": [
+      8
+    ],
+    "params": 26497
+  },
+  "shape_GRU_B": {
+    "input": [
+      8,
+      12,
+      21
+    ],
+    "output": [
+      8
+    ],
+    "params": 20929
+  },
+  "shape_TCN_B": {
+    "input": [
+      8,
+      12,
+      21
+    ],
+    "output": [
+      8
+    ],
+    "params": 120897
+  },
+  "shape_LSTM_C": {
+    "input": [
+      8,
+      12,
+      21
+    ],
+    "output": [
+      8
+    ],
+    "params": 26625
+  },
+  "shape_GRU_C": {
+    "input": [
+      8,
+      12,
+      21
+    ],
+    "output": [
+      8
+    ],
+    "params": 21057
+  },
+  "shape_TCN_C": {
+    "input": [
+      8,
+      12,
+      21
+    ],
+    "output": [
+      8
+    ],
+    "params": 121025
+  },
+  "tcn_causal": true,
+  "window_gather_ok": true,
+  "resume_ok": true,
+  "gpu_memory": "alloc=0.03GB peak=0.12GB"
+}

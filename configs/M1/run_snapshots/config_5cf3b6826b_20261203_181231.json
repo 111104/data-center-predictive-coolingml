@@ -1,0 +1,200 @@
+{
+  "cfg_hash": "5cf3b6826b",
+  "saved_at": "20261203_181231",
+  "config": {
+    "project": "IEEE_DG2027 / M1_MIT_SuperCloud",
+    "notebook": "M1_MIT_SuperCloud_LSTM_GRU_TCN.ipynb",
+    "notebook_version": "1.2.0",
+    "run_mode": "FULL",
+    "dataset": {
+      "bucket_url": "https://mit-supercloud-dataset.s3.amazonaws.com",
+      "release_prefix": "datacenter-challenge/202201/",
+      "license": "CC BY-NC-ND 4.0",
+      "citation": "Samsi et al., The MIT Supercloud Dataset, IEEE HPEC 2021, doi:10.1109/HPEC49654.2021.9622850",
+      "registry": "https://registry.opendata.aws/dcc/"
+    },
+    "subsample": {
+      "seed": 2026,
+      "require_gpu": true,
+      "single_node_only": true,
+      "min_duration_h": 2.0,
+      "max_duration_h": 24.0,
+      "min_file_MB": 1.0,
+      "max_file_MB": 80.0,
+      "n_jobs": {
+        "SMOKE": 12,
+        "PILOT": 80,
+        "FULL": 240
+      },
+      "stratify_by": "month",
+      "max_download_GB": {
+        "SMOKE": 0.5,
+        "PILOT": 3.0,
+        "FULL": 8.0
+      }
+    },
+    "signal": {
+      "preferred_target": "power_W",
+      "fallback_target": "util_pct",
+      "min_valid_fraction": 0.9,
+      "resample_s": 30,
+      "max_ffill_steps": 2,
+      "trim_start_min": 2.0
+    },
+    "task": {
+      "horizons_min": [
+        1,
+        5,
+        10
+      ],
+      "lookback_min": 10,
+      "target_mode": "delta",
+      "common_origins_across_horizons": true,
+      "ridge_lags_min": [
+        0,
+        0.5,
+        1,
+        2,
+        3,
+        5,
+        7,
+        10
+      ]
+    },
+    "split": {
+      "fractions": [
+        0.7,
+        0.15,
+        0.15
+      ],
+      "purge_crossing_jobs": true
+    },
+    "models": [
+      "Persistence",
+      "Ridge",
+      "LSTM",
+      "GRU",
+      "TCN"
+    ],
+    "regimes": {
+      "idle_util_pct": 5.0,
+      "high_util_pct": 80.0,
+      "transition_quantile": 0.8,
+      "posthoc_change_quantile": 0.9
+    },
+    "stats": {
+      "n_boot": 5000,
+      "boot_seed": 7,
+      "alpha": 0.05,
+      "r2_delta_min_std": 1.0
+    },
+    "default_hp": {
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "batch_size": 128,
+      "hidden_size": 64,
+      "num_layers": 1,
+      "dropout": 0.1,
+      "weight_decay": 0.0001,
+      "tcn_channels": 64,
+      "tcn_levels": 5,
+      "tcn_kernel": 3
+    },
+    "train": {
+      "grad_clip": 1.0,
+      "scheduler": "plateau",
+      "sched_factor": 0.5,
+      "sched_patience": 3,
+      "min_lr": 1e-06,
+      "loss": "huber",
+      "huber_delta": 1.0,
+      "eval_batch_size": 4096,
+      "latency_reps": 200,
+      "latency_warmup": 20
+    },
+    "search": {
+      "lr": [
+        0.0001,
+        0.003
+      ],
+      "weight_decay": [
+        1e-06,
+        0.001
+      ],
+      "dropout": [
+        0.0,
+        0.3
+      ],
+      "hidden_size": [
+        32,
+        64,
+        128
+      ],
+      "num_layers": [
+        1,
+        2
+      ],
+      "batch_size": [
+        64,
+        128,
+        256
+      ],
+      "tcn_channels": [
+        32,
+        64,
+        128
+      ],
+      "tcn_levels": [
+        3,
+        4,
+        5
+      ],
+      "tcn_kernel": [
+        2,
+        3,
+        5
+      ],
+      "sampler_seed": 42
+    },
+    "modes": {
+      "SMOKE": {
+        "max_epochs": 2,
+        "patience": 2,
+        "seeds": [
+          0
+        ],
+        "n_trials": 0,
+        "max_windows": {
+          "train": 4096,
+          "val": 1024,
+          "test": 1024
+        }
+      },
+      "PILOT": {
+        "max_epochs": 15,
+        "patience": 5,
+        "seeds": [
+          0
+        ],
+        "n_trials": 0,
+        "max_windows": null
+      },
+      "FULL": {
+        "max_epochs": 50,
+        "patience": 8,
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n_trials": 12,
+        "tune_max_epochs": 20,
+        "tune_patience": 5,
+        "max_windows": null
+      }
+    }
+  },
+  "local_mirror": null
+}

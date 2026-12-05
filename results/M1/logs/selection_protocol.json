@@ -1,0 +1,45 @@
+{
+  "criteria": {
+    "seed": 2026,
+    "require_gpu": true,
+    "single_node_only": true,
+    "min_duration_h": 2.0,
+    "max_duration_h": 24.0,
+    "min_file_MB": 1.0,
+    "max_file_MB": 80.0,
+    "n_jobs": {
+      "SMOKE": 12,
+      "PILOT": 80,
+      "FULL": 240
+    },
+    "stratify_by": "month",
+    "max_download_GB": {
+      "SMOKE": 0.5,
+      "PILOT": 3.0,
+      "FULL": 8.0
+    }
+  },
+  "selection_seed": 2026,
+  "mode": "FULL",
+  "n_requested": 240,
+  "n_eligible": 41029,
+  "n_selected_before_purge": 240,
+  "n_purged_crossing_split_boundary": 0,
+  "n_used": 240,
+  "selected_jobs_file": "/content/drive/MyDrive/IEEE_DG2027/M1_MIT_SuperCloud/data/raw/selected_jobs_FULL_5cf3b6826b.csv",
+  "split_bounds": {
+    "t1": "2021-08-05 21:59:23",
+    "t2": "2021-09-20 00:13:36"
+  },
+  "split_rule": "train: job end <= t1; val: start >= t1 and end <= t2; test: start >= t2 (t1, t2 = 70 %/85 % quantiles of selected job start times); jobs crossing a boundary are removed",
+  "regime_definitions": {
+    "load": "mean util over lookback: idle < 5.0 %, high >= 80.0 %",
+    "dynamics": "lookback range of power_W >= 22.511 W (train q0.8) -> transitional",
+    "posthoc": {
+      "h1": "|y(t+h)-y(t)| >= 9.861 W",
+      "h5": "|y(t+h)-y(t)| >= 11.891 W",
+      "h10": "|y(t+h)-y(t)| >= 14.653 W"
+    },
+    "causal": "load and dynamics regimes use only data available at the forecast origin"
+  }
+}

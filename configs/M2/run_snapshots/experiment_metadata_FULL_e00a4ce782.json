@@ -1,0 +1,645 @@
+{
+  "created_at": "2026-12-03T11:05:21",
+  "run_mode": "FULL",
+  "publication_ready": true,
+  "cfg_hash": "e00a4ce782",
+  "data_hash": "9a58a97512",
+  "config": {
+    "project": "IEEE_DG2027 / M2_Frontier",
+    "notebook": "M2_Frontier_Research_FromScratch.ipynb",
+    "notebook_version": "1.0.0",
+    "run_mode": "FULL",
+    "dataset": {
+      "doi": "10.6084/m9.figshare.24391240.v4",
+      "figshare_article_id": 24391240,
+      "figshare_version": 4,
+      "file_id": 47812750,
+      "file_name": "Frontier HPC & Facility Data.xlsx",
+      "md5": "f1832f7215e529f12f38d4087620d6e2",
+      "download_url": "https://ndownloader.figshare.com/files/47812750",
+      "api_url": "https://api.figshare.com/v2/articles/24391240/versions/4",
+      "license": "CC BY 4.0",
+      "citation": "Sun et al. (2024), Energy Dataset of Frontier Supercomputer for Waste Heat Recovery; Frontier HPC & Facility Data, figshare, doi:10.6084/m9.figshare.24391240.v4"
+    },
+    "columns": {
+      "manual_map": {
+        "it_power": "Frontier Compute Power [(MW)]",
+        "loops": {
+          "subloop1": {
+            "supply": "Overall Coolant Supply Temp [(deg C)]",
+            "return": "SubLoop1-Coolant Return Temp [(deg C)]",
+            "flow": "SubLoop1-Coolant FLow [(gpm)]"
+          },
+          "subloop2": {
+            "supply": "Overall Coolant Supply Temp [(deg C)]",
+            "return": "SubLoop2-Coolant Return Temp [(deg C)]",
+            "flow": "SubLoop2-Coolant FLow [(gpm)]"
+          },
+          "subloop3": {
+            "supply": "Overall Coolant Supply Temp [(deg C)]",
+            "return": "SubLoop3-Coolant Return Temp [(deg C)]",
+            "flow": "SubLoop3-Coolant FLow [(gpm)]"
+          }
+        }
+      },
+      "target_loops": [
+        "subloop1",
+        "subloop2",
+        "subloop3"
+      ],
+      "reference_return_column": "Overall-average Coolant Return Temp [(deg C)]",
+      "strict": true
+    },
+    "units": {
+      "temperature": "auto",
+      "auto_f_threshold_median": 55.0
+    },
+    "reference_checks": {
+      "hard_discontinuities": 135,
+      "subloop2_peak_return_c": 65.87
+    },
+    "cleaning": {
+      "plausible_temp_c": [
+        0.0,
+        100.0
+      ],
+      "max_ffill_steps": 2,
+      "gap_factor": 1.5,
+      "temp_jump_c_per_step": 5.0,
+      "flow_jump_rel": 0.5,
+      "stuck_hours": 6.0,
+      "min_flow_frac_of_median": 0.05,
+      "discontinuity_policy": "flag_only"
+    },
+    "task": {
+      "horizons_min": [
+        10,
+        30,
+        60
+      ],
+      "lookback_min": 120,
+      "resample_min": null,
+      "target_mode": "delta",
+      "common_origins_across_horizons": true,
+      "ridge_lags_min": [
+        0,
+        10,
+        20,
+        30,
+        60,
+        90,
+        120
+      ]
+    },
+    "split": {
+      "preferred_year": 2023,
+      "train_end": "2023-08-31 23:59:59",
+      "val_end": "2023-10-31 23:59:59",
+      "fallback_fractions": [
+        0.67,
+        0.165,
+        0.165
+      ]
+    },
+    "variants": [
+      "A",
+      "B",
+      "C"
+    ],
+    "models": [
+      "Persistence",
+      "Ridge",
+      "LSTM",
+      "GRU",
+      "TCN"
+    ],
+    "default_hp": {
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "batch_size": 64,
+      "hidden_size": 64,
+      "num_layers": 1,
+      "dropout": 0.1,
+      "weight_decay": 0.0001,
+      "tcn_channels": 64,
+      "tcn_levels": 5,
+      "tcn_kernel": 3
+    },
+    "train": {
+      "grad_clip": 1.0,
+      "scheduler": "plateau",
+      "loss": "huber",
+      "huber_delta": 1.0,
+      "sched_factor": 0.5,
+      "sched_patience": 3,
+      "min_lr": 1e-06,
+      "eval_batch_size": 4096,
+      "latency_reps": 200,
+      "latency_warmup": 20
+    },
+    "search": {
+      "lr": [
+        0.0001,
+        0.003
+      ],
+      "weight_decay": [
+        1e-06,
+        0.001
+      ],
+      "dropout": [
+        0.0,
+        0.3
+      ],
+      "hidden_size": [
+        32,
+        64,
+        128
+      ],
+      "num_layers": [
+        1,
+        2
+      ],
+      "batch_size": [
+        64,
+        128,
+        256
+      ],
+      "tcn_channels": [
+        32,
+        64,
+        128
+      ],
+      "tcn_levels": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "tcn_kernel": [
+        2,
+        3,
+        5
+      ],
+      "sampler_seed": 42,
+      "tune_variant": "B"
+    },
+    "modes": {
+      "SMOKE": {
+        "max_epochs": 2,
+        "patience": 2,
+        "seeds": [
+          0
+        ],
+        "n_trials": 0,
+        "max_windows": {
+          "train": 2048,
+          "val": 512,
+          "test": 512
+        },
+        "variants": [
+          "A",
+          "B",
+          "C"
+        ],
+        "horizons_min": [
+          10,
+          30,
+          60
+        ],
+        "optimizer_comparison": false
+      },
+      "PILOT": {
+        "max_epochs": 15,
+        "patience": 5,
+        "seeds": [
+          0
+        ],
+        "n_trials": 0,
+        "max_windows": null,
+        "variants": [
+          "A",
+          "B",
+          "C"
+        ],
+        "horizons_min": [
+          10,
+          30,
+          60
+        ],
+        "optimizer_comparison": false
+      },
+      "FULL": {
+        "max_epochs": 50,
+        "patience": 8,
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n_trials": 12,
+        "tune_max_epochs": 20,
+        "tune_patience": 5,
+        "max_windows": null,
+        "variants": [
+          "A",
+          "B",
+          "C"
+        ],
+        "horizons_min": [
+          10,
+          30,
+          60
+        ],
+        "optimizer_comparison": true,
+        "optimizer_comparison_seeds": [
+          0,
+          1,
+          2
+        ],
+        "optimizer_comparison_horizon": 30
+      }
+    }
+  },
+  "environment": {
+    "torch": "2.14.1+cu130",
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "device": "cuda",
+    "gpu_name": "Tesla T4",
+    "gpu_memory_GB": 15.64,
+    "python": "3.13.16",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "sklearn": "1.6.1"
+  },
+  "dataset": {
+    "doi": "10.6084/m9.figshare.24391240.v4",
+    "figshare_article_id": 24391240,
+    "figshare_version": 4,
+    "file_id": 47812750,
+    "file_name": "Frontier HPC & Facility Data.xlsx",
+    "md5": "f1832f7215e529f12f38d4087620d6e2",
+    "download_url": "https://ndownloader.figshare.com/files/47812750",
+    "api_url": "https://api.figshare.com/v2/articles/24391240/versions/4",
+    "license": "CC BY 4.0",
+    "citation": "Sun et al. (2024), Energy Dataset of Frontier Supercomputer for Waste Heat Recovery; Frontier HPC & Facility Data, figshare, doi:10.6084/m9.figshare.24391240.v4",
+    "md5_verified": true,
+    "sheets": {
+      "Frontier2023": {
+        "time_column": "Date/Time [TimeStamp]",
+        "n_rows": 49869,
+        "n_unparseable_timestamps": 0,
+        "start": "2023-01-01 00:00:00",
+        "end": "2023-12-31 23:50:00",
+        "is_monotonic_increasing": true,
+        "n_duplicate_timestamps": 0,
+        "diff_top5": {
+          "0 days 00:10:00": 49349,
+          "0 days 00:10:00.005000": 228,
+          "0 days 00:09:59.995000": 188,
+          "0 days 00:20:00": 11,
+          "0 days 00:09:59.990000": 10
+        },
+        "numeric_columns": [
+          "SubLoop1-Coolant Return Temp [(deg C)]",
+          "SubLoop1-Coolant FLow [(gpm)]",
+          "SubLoop2-Coolant Return Temp [(deg C)]",
+          "SubLoop2-Coolant FLow [(gpm)]",
+          "SubLoop3-Coolant Return Temp [(deg C)]",
+          "SubLoop3-Coolant FLow [(gpm)]",
+          "Overall-average Coolant Return Temp [(deg C)]",
+          "Overall Coolant Supply Temp [(deg C)]",
+          "Overall Coolant FLow [(gpm)]",
+          "SubLoop1_WasteHeat [(MW)]",
+          "SubLoop2_WasteHeat [(MW)]",
+          "SubLoop3_WasteHeat [(MW)]",
+          "Overall_WasteHeat [(MW)]",
+          "Frontier Compute Power [(MW)]",
+          "Frontier Facility accessory Power [(MW)]",
+          "Frontier Total Power [(MW)]",
+          "Power Usage Effectiveness [-]"
+        ],
+        "non_numeric_values_coerced_to_nan": {},
+        "mode_diff": "0 days 00:10:00"
+      }
+    }
+  },
+  "column_mapping": {
+    "roles": {
+      "it_power": "Frontier Compute Power [(MW)]",
+      "loops": {
+        "subloop1": {
+          "supply": "Overall Coolant Supply Temp [(deg C)]",
+          "return": "SubLoop1-Coolant Return Temp [(deg C)]",
+          "flow": "SubLoop1-Coolant FLow [(gpm)]"
+        },
+        "subloop2": {
+          "supply": "Overall Coolant Supply Temp [(deg C)]",
+          "return": "SubLoop2-Coolant Return Temp [(deg C)]",
+          "flow": "SubLoop2-Coolant FLow [(gpm)]"
+        },
+        "subloop3": {
+          "supply": "Overall Coolant Supply Temp [(deg C)]",
+          "return": "SubLoop3-Coolant Return Temp [(deg C)]",
+          "flow": "SubLoop3-Coolant FLow [(gpm)]"
+        }
+      },
+      "source": "manual"
+    },
+    "target_loops": [
+      "subloop1",
+      "subloop2",
+      "subloop3"
+    ],
+    "units": {
+      "Overall Coolant Supply Temp [(deg C)]": {
+        "quantity": "subloop3_supply_temperature",
+        "unit": "C",
+        "determined_by": "name"
+      },
+      "SubLoop1-Coolant Return Temp [(deg C)]": {
+        "quantity": "subloop1_return_temperature",
+        "unit": "C",
+        "determined_by": "name"
+      },
+      "SubLoop1-Coolant FLow [(gpm)]": {
+        "quantity": "subloop1_flow",
+        "unit": "gpm",
+        "determined_by": "name"
+      },
+      "SubLoop2-Coolant Return Temp [(deg C)]": {
+        "quantity": "subloop2_return_temperature",
+        "unit": "C",
+        "determined_by": "name"
+      },
+      "SubLoop2-Coolant FLow [(gpm)]": {
+        "quantity": "subloop2_flow",
+        "unit": "gpm",
+        "determined_by": "name"
+      },
+      "SubLoop3-Coolant Return Temp [(deg C)]": {
+        "quantity": "subloop3_return_temperature",
+        "unit": "C",
+        "determined_by": "name"
+      },
+      "SubLoop3-Coolant FLow [(gpm)]": {
+        "quantity": "subloop3_flow",
+        "unit": "gpm",
+        "determined_by": "name"
+      },
+      "Frontier Compute Power [(MW)]": {
+        "quantity": "it_power",
+        "unit": "MW",
+        "determined_by": "name"
+      }
+    },
+    "canonical": {
+      "subloop1_Tsup": "Overall Coolant Supply Temp [(deg C)]",
+      "subloop1_Tret": "SubLoop1-Coolant Return Temp [(deg C)]",
+      "subloop1_F": "SubLoop1-Coolant FLow [(gpm)]",
+      "subloop2_Tsup": "Overall Coolant Supply Temp [(deg C)]",
+      "subloop2_Tret": "SubLoop2-Coolant Return Temp [(deg C)]",
+      "subloop2_F": "SubLoop2-Coolant FLow [(gpm)]",
+      "subloop3_Tsup": "Overall Coolant Supply Temp [(deg C)]",
+      "subloop3_Tret": "SubLoop3-Coolant Return Temp [(deg C)]",
+      "subloop3_F": "SubLoop3-Coolant FLow [(gpm)]",
+      "P_it": "Frontier Compute Power [(MW)]"
+    }
+  },
+  "target": "flow-weighted mean return temperature over target loops, °C (measured values only)",
+  "base_frequency_min": 10.0,
+  "lookback_steps": 12,
+  "horizon_steps": {
+    "10": 1,
+    "30": 3,
+    "60": 6
+  },
+  "split_rule": "calendar 2023: train Jan-Aug, val Sep-Oct, test Nov-Dec",
+  "n_origins": {
+    "h10": {
+      "train": 31564,
+      "val": 8685,
+      "test": 8767
+    },
+    "h30": {
+      "train": 31564,
+      "val": 8685,
+      "test": 8767
+    },
+    "h60": {
+      "train": 31564,
+      "val": 8685,
+      "test": 8767
+    }
+  },
+  "quality_summary": {
+    "time_gaps": {
+      "n_gaps": 51,
+      "total_missing_steps": 2691,
+      "longest_gap_steps": 383,
+      "longest_gap_hours": 63.833333333333336,
+      "length_distribution_steps": {
+        "1": 11,
+        "2": 2,
+        "6": 1,
+        "31": 1,
+        "36": 6,
+        "37": 4,
+        "38": 1,
+        "40": 1,
+        "45": 2,
+        "50": 1,
+        "52": 1,
+        "53": 1,
+        "54": 1,
+        "60": 2,
+        "62": 1
+      }
+    },
+    "hard_discontinuities": {
+      "definition": "|dT|>5.0 °C per step or |dF|/F>0.5 between consecutive samples",
+      "n_rows_with_jump": 4147,
+      "per_column": {
+        "subloop1_Tsup": 4,
+        "subloop1_Tret": 3053,
+        "subloop2_Tsup": 4,
+        "subloop2_Tret": 3094,
+        "subloop3_Tsup": 4,
+        "subloop3_Tret": 1631,
+        "subloop1_F": 416,
+        "subloop2_F": 416,
+        "subloop3_F": 387
+      },
+      "threshold_sensitivity_rows": {
+        "temp_jump>2.0C": 12629,
+        "temp_jump>3.0C": 8146,
+        "temp_jump>5.0C": 3846,
+        "temp_jump>10.0C": 1093
+      },
+      "n_time_gaps_for_comparison": 51,
+      "reference_value_from_previous_analysis": 135,
+      "temp_jump_rows_with_IT_load_change": {
+        "dP_threshold_MW_or_unit_p95": 3817.2,
+        "share_with_large_load_change": 0.4459,
+        "share_all_rows_with_large_load_change": 0.1279,
+        "corr_abs_dTret_vs_abs_dP": 0.2618
+      }
+    },
+    "stop_rows": 125,
+    "reference_peak_check": {
+      "subloop2_Tret": {
+        "found_max_c": 65.87,
+        "reference_c": 65.87,
+        "abs_diff_c": 0.0
+      }
+    },
+    "physical_consistency": {
+      "subloop1": {
+        "frac_return_below_supply": 0.00519,
+        "dT_median_C": 7.389,
+        "dT_p01_C": 0.111,
+        "dT_p99_C": 22.167
+      },
+      "subloop2": {
+        "frac_return_below_supply": 0.00521,
+        "dT_median_C": 7.5,
+        "dT_p01_C": 0.167,
+        "dT_p99_C": 22.278
+      },
+      "subloop3": {
+        "frac_return_below_supply": 0.0007,
+        "dT_median_C": 13.889,
+        "dT_p01_C": 2.667,
+        "dT_p99_C": 30.056
+      },
+      "corr_IT_power_vs_sum_F_dT": 0.8104,
+      "heat_removed_over_IT_power_median": 0.9075,
+      "heat_removed_over_IT_power_p05_p95": [
+        0.5494,
+        1.1057
+      ],
+      "heat_assumption": "water rho=997 kg/m3, cp=4.18 kJ/(kg K); liquid loops may not capture 100% of IT heat"
+    },
+    "segments": {
+      "n_segments": 42,
+      "median_len_steps": 90.0,
+      "max_len_steps": 8784,
+      "rows_usable": 49835,
+      "input_imputed_fraction": 0.001731,
+      "split_rule": "calendar 2023: train Jan-Aug, val Sep-Oct, test Nov-Dec"
+    }
+  },
+  "leakage_checks_passed": true,
+  "features": {
+    "A": [
+      "T_ret_w",
+      "T_sup_w",
+      "dT_w",
+      "F_total",
+      "subloop1_Tsup",
+      "subloop1_Tret",
+      "subloop1_F",
+      "subloop1_dT",
+      "subloop2_Tsup",
+      "subloop2_Tret",
+      "subloop2_F",
+      "subloop2_dT",
+      "subloop3_Tsup",
+      "subloop3_Tret",
+      "subloop3_F",
+      "subloop3_dT",
+      "hour_sin",
+      "hour_cos",
+      "dow_sin",
+      "dow_cos"
+    ],
+    "B": [
+      "T_ret_w",
+      "T_sup_w",
+      "dT_w",
+      "F_total",
+      "subloop1_Tsup",
+      "subloop1_Tret",
+      "subloop1_F",
+      "subloop1_dT",
+      "subloop2_Tsup",
+      "subloop2_Tret",
+      "subloop2_F",
+      "subloop2_dT",
+      "subloop3_Tsup",
+      "subloop3_Tret",
+      "subloop3_F",
+      "subloop3_dT",
+      "hour_sin",
+      "hour_cos",
+      "dow_sin",
+      "dow_cos",
+      "P_it"
+    ],
+    "C": [
+      "T_ret_w",
+      "T_sup_w",
+      "dT_w",
+      "F_total",
+      "subloop1_Tsup",
+      "subloop1_Tret",
+      "subloop1_F",
+      "subloop1_dT",
+      "subloop2_Tsup",
+      "subloop2_Tret",
+      "subloop2_F",
+      "subloop2_dT",
+      "subloop3_Tsup",
+      "subloop3_Tret",
+      "subloop3_F",
+      "subloop3_dT",
+      "hour_sin",
+      "hour_cos",
+      "dow_sin",
+      "dow_cos",
+      "P_it"
+    ]
+  },
+  "static_features": {
+    "A": [],
+    "B": [],
+    "C": [
+      "P_it_future_at_h",
+      "P_it_future_mean_h"
+    ]
+  },
+  "notes": [
+    "Variant C uses the actual future IT power: oracle upper bound only, not a deployable forecast.",
+    "Hyperparameters tuned on validation only (variant B, seed 0) and reused for A/B/C.",
+    "No claim about water savings is made by this experiment."
+  ],
+  "outputs": {
+    "metrics": "metrics.csv",
+    "model_comparison": "model_comparison.csv",
+    "training_history": "training_history.csv",
+    "predictions": "predictions.csv",
+    "best_hyperparameters": "best_hyperparameters.json",
+    "figures": [
+      "fig_actual_vs_predicted_h10.png",
+      "fig_actual_vs_predicted_h10.pdf",
+      "fig_actual_vs_predicted_h30.png",
+      "fig_actual_vs_predicted_h30.pdf",
+      "fig_actual_vs_predicted_h60.png",
+      "fig_actual_vs_predicted_h60.pdf",
+      "fig_loss_curves_h30.png",
+      "fig_loss_curves_h30.pdf",
+      "fig_lstm_gru_tcn_by_horizon.png",
+      "fig_lstm_gru_tcn_by_horizon.pdf",
+      "fig_mae_rmse_comparison.png",
+      "fig_mae_rmse_comparison.pdf",
+      "fig_error_distribution_h30.png",
+      "fig_error_distribution_h30.pdf",
+      "fig_error_by_it_load_h30.png",
+      "fig_error_by_it_load_h30.pdf",
+      "fig_ablation_abc.png",
+      "fig_ablation_abc.pdf"
+    ]
+  }
+}

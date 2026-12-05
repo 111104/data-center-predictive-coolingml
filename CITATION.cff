@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "Evaluating Deep Time-Series Models for GPU Power and Liquid-Cooling Temperature Forecasting in Data Centers — reproducibility repository"
+type: software
+authors:
+  - family-names: Zhartybayeva
+    given-names: M. G.
+    affiliation: "L. N. Gumilyov Eurasian National University, Astana, Kazakhstan"
+  - family-names: Arap
+    given-names: A. K.
+    affiliation: "L. N. Gumilyov Eurasian National University, Astana, Kazakhstan"
+repository-code: "https://github.com/111104/data-center-predictive-cooling-ml"
+keywords:
+  - time-series forecasting
+  - LSTM
+  - GRU
+  - TCN
+  - data center
+  - liquid cooling
+  - GPU power
+references:
+  - type: data
+    title: "The MIT Supercloud Dataset"
+    authors:
+      - family-names: Samsi
+        given-names: Siddharth
+    doi: "10.1109/HPEC49654.2021.9622850"
+    url: "https://registry.opendata.aws/dcc/"
+  - type: data
+    title: "Frontier HPC & Facility Data"
+    authors:
+      - family-names: Grant
+        given-names: David
+    doi: "10.6084/m9.figshare.24391240.v4"

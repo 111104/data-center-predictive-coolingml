@@ -1,0 +1,28 @@
+{
+  "h1": {
+    "window_single_job": true,
+    "window_single_segment": true,
+    "window_single_split": true,
+    "target_measured": true,
+    "time_step_consistent": true
+  },
+  "h5": {
+    "window_single_job": true,
+    "window_single_segment": true,
+    "window_single_split": true,
+    "target_measured": true,
+    "time_step_consistent": true
+  },
+  "h10": {
+    "window_single_job": true,
+    "window_single_segment": true,
+    "window_single_split": true,
+    "target_measured": true,
+    "time_step_consistent": true
+  },
+  "jobs_disjoint_between_splits": true,
+  "train_jobs_end_before_val_start": true,
+  "val_jobs_end_before_test_start": true,
+  "scaler_fit_only_train": true,
+  "ALL_PASSED": true
+}

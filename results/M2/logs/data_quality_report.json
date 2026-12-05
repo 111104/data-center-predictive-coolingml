@@ -1,0 +1,230 @@
+{
+  "grid": {
+    "start": "2023-01-01 00:00:00",
+    "end": "2023-12-31 23:50:00",
+    "n_steps": 52560,
+    "base_min": 10.0
+  },
+  "implausible_set_to_nan": {
+    "subloop1_Tsup": 0,
+    "subloop1_Tret": 0,
+    "subloop2_Tsup": 0,
+    "subloop2_Tret": 0,
+    "subloop3_Tsup": 0,
+    "subloop3_Tret": 0,
+    "subloop1_F": 0,
+    "subloop2_F": 0,
+    "subloop3_F": 0
+  },
+  "missing_per_column": {
+    "subloop1_Tsup": 2691,
+    "subloop1_Tret": 2691,
+    "subloop1_F": 2691,
+    "subloop2_Tsup": 2691,
+    "subloop2_Tret": 2691,
+    "subloop2_F": 2691,
+    "subloop3_Tsup": 2691,
+    "subloop3_Tret": 2691,
+    "subloop3_F": 2691,
+    "P_it": 2691
+  },
+  "missing_fraction": {
+    "subloop1_Tsup": 0.0512,
+    "subloop1_Tret": 0.0512,
+    "subloop1_F": 0.0512,
+    "subloop2_Tsup": 0.0512,
+    "subloop2_Tret": 0.0512,
+    "subloop2_F": 0.0512,
+    "subloop3_Tsup": 0.0512,
+    "subloop3_Tret": 0.0512,
+    "subloop3_F": 0.0512,
+    "P_it": 0.0512
+  },
+  "time_gaps": {
+    "n_gaps": 51,
+    "total_missing_steps": 2691,
+    "longest_gap_steps": 383,
+    "longest_gap_hours": 63.833333333333336,
+    "length_distribution_steps": {
+      "1": 11,
+      "2": 2,
+      "6": 1,
+      "31": 1,
+      "36": 6,
+      "37": 4,
+      "38": 1,
+      "40": 1,
+      "45": 2,
+      "50": 1,
+      "52": 1,
+      "53": 1,
+      "54": 1,
+      "60": 2,
+      "62": 1
+    }
+  },
+  "hard_discontinuities": {
+    "definition": "|dT|>5.0 °C per step or |dF|/F>0.5 between consecutive samples",
+    "n_rows_with_jump": 4147,
+    "per_column": {
+      "subloop1_Tsup": 4,
+      "subloop1_Tret": 3053,
+      "subloop2_Tsup": 4,
+      "subloop2_Tret": 3094,
+      "subloop3_Tsup": 4,
+      "subloop3_Tret": 1631,
+      "subloop1_F": 416,
+      "subloop2_F": 416,
+      "subloop3_F": 387
+    },
+    "threshold_sensitivity_rows": {
+      "temp_jump>2.0C": 12629,
+      "temp_jump>3.0C": 8146,
+      "temp_jump>5.0C": 3846,
+      "temp_jump>10.0C": 1093
+    },
+    "n_time_gaps_for_comparison": 51,
+    "reference_value_from_previous_analysis": 135,
+    "temp_jump_rows_with_IT_load_change": {
+      "dP_threshold_MW_or_unit_p95": 3817.2,
+      "share_with_large_load_change": 0.4459,
+      "share_all_rows_with_large_load_change": 0.1279,
+      "corr_abs_dTret_vs_abs_dP": 0.2618
+    }
+  },
+  "low_return_temp_rows_lt_20C": 9078,
+  "target_jump_rows": {
+    "|d target|>1.0C": 15814,
+    "|d target|>2.0C": 8131,
+    "|d target|>3.0C": 4897,
+    "|d target|>5.0C": 2084
+  },
+  "stuck_sensor_runs_ge_6h": {
+    "subloop1_Tsup": 3,
+    "subloop1_Tret": 0,
+    "subloop2_Tsup": 3,
+    "subloop2_Tret": 0,
+    "subloop3_Tsup": 3,
+    "subloop3_Tret": 0,
+    "subloop1_F": 1,
+    "subloop2_F": 1,
+    "subloop3_F": 1,
+    "P_it": 0
+  },
+  "stop_rows": 125,
+  "peaks": {
+    "subloop1_Tsup": {
+      "max": 33.556,
+      "at": "2023-07-04 20:10:00",
+      "min": 7.278,
+      "median": 20.5
+    },
+    "subloop1_Tret": {
+      "max": 44.722,
+      "at": "2023-04-16 17:40:00",
+      "min": 7.278,
+      "median": 30.889
+    },
+    "subloop2_Tsup": {
+      "max": 33.556,
+      "at": "2023-07-04 20:10:00",
+      "min": 7.278,
+      "median": 20.5
+    },
+    "subloop2_Tret": {
+      "max": 65.87,
+      "at": "2023-05-29 18:50:00",
+      "min": 7.222,
+      "median": 30.889
+    },
+    "subloop3_Tsup": {
+      "max": 33.556,
+      "at": "2023-07-04 20:10:00",
+      "min": 7.278,
+      "median": 20.5
+    },
+    "subloop3_Tret": {
+      "max": 47.5,
+      "at": "2023-03-30 09:10:00",
+      "min": 7.667,
+      "median": 33.778
+    },
+    "subloop1_F": {
+      "max": 2965.601,
+      "at": "2023-05-29 18:50:00",
+      "min": 0.0,
+      "median": 820.8
+    },
+    "subloop2_F": {
+      "max": 1670.4,
+      "at": "2023-07-10 21:30:00",
+      "min": 0.0,
+      "median": 868.8
+    },
+    "subloop3_F": {
+      "max": 3403.2,
+      "at": "2023-07-03 20:00:00",
+      "min": 0.0,
+      "median": 1584.0
+    },
+    "P_it": {
+      "max": 27699.0,
+      "at": "2023-03-30 09:20:00",
+      "min": 764.9,
+      "median": 10988.0
+    }
+  },
+  "reference_peak_check": {
+    "subloop2_Tret": {
+      "found_max_c": 65.87,
+      "reference_c": 65.87,
+      "abs_diff_c": 0.0
+    }
+  },
+  "physical_consistency": {
+    "subloop1": {
+      "frac_return_below_supply": 0.00519,
+      "dT_median_C": 7.389,
+      "dT_p01_C": 0.111,
+      "dT_p99_C": 22.167
+    },
+    "subloop2": {
+      "frac_return_below_supply": 0.00521,
+      "dT_median_C": 7.5,
+      "dT_p01_C": 0.167,
+      "dT_p99_C": 22.278
+    },
+    "subloop3": {
+      "frac_return_below_supply": 0.0007,
+      "dT_median_C": 13.889,
+      "dT_p01_C": 2.667,
+      "dT_p99_C": 30.056
+    },
+    "corr_IT_power_vs_sum_F_dT": 0.8104,
+    "heat_removed_over_IT_power_median": 0.9075,
+    "heat_removed_over_IT_power_p05_p95": [
+      0.5494,
+      1.1057
+    ],
+    "heat_assumption": "water rho=997 kg/m3, cp=4.18 kJ/(kg K); liquid loops may not capture 100% of IT heat"
+  },
+  "unit_conversions": {
+    "P_it": "MW -> kW"
+  },
+  "target_vs_file_overall_return": {
+    "column": "Overall-average Coolant Return Temp [(deg C)]",
+    "n": 49744,
+    "mean_diff_C": 0.0,
+    "MAE_C": 0.0,
+    "max_abs_diff_C": 0.0,
+    "corr": 1.0
+  },
+  "segments": {
+    "n_segments": 42,
+    "median_len_steps": 90.0,
+    "max_len_steps": 8784,
+    "rows_usable": 49835,
+    "input_imputed_fraction": 0.001731,
+    "split_rule": "calendar 2023: train Jan-Aug, val Sep-Oct, test Nov-Dec"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "roles": {
+    "it_power": "Frontier Compute Power [(MW)]",
+    "loops": {
+      "subloop1": {
+        "supply": "Overall Coolant Supply Temp [(deg C)]",
+        "return": "SubLoop1-Coolant Return Temp [(deg C)]",
+        "flow": "SubLoop1-Coolant FLow [(gpm)]"
+      },
+      "subloop2": {
+        "supply": "Overall Coolant Supply Temp [(deg C)]",
+        "return": "SubLoop2-Coolant Return Temp [(deg C)]",
+        "flow": "SubLoop2-Coolant FLow [(gpm)]"
+      },
+      "subloop3": {
+        "supply": "Overall Coolant Supply Temp [(deg C)]",
+        "return": "SubLoop3-Coolant Return Temp [(deg C)]",
+        "flow": "SubLoop3-Coolant FLow [(gpm)]"
+      }
+    },
+    "source": "manual"
+  },
+  "target_loops": [
+    "subloop1",
+    "subloop2",
+    "subloop3"
+  ],
+  "units": {
+    "Overall Coolant Supply Temp [(deg C)]": {
+      "quantity": "subloop3_supply_temperature",
+      "unit": "C",
+      "determined_by": "name"
+    },
+    "SubLoop1-Coolant Return Temp [(deg C)]": {
+      "quantity": "subloop1_return_temperature",
+      "unit": "C",
+      "determined_by": "name"
+    },
+    "SubLoop1-Coolant FLow [(gpm)]": {
+      "quantity": "subloop1_flow",
+      "unit": "gpm",
+      "determined_by": "name"
+    },
+    "SubLoop2-Coolant Return Temp [(deg C)]": {
+      "quantity": "subloop2_return_temperature",
+      "unit": "C",
+      "determined_by": "name"
+    },
+    "SubLoop2-Coolant FLow [(gpm)]": {
+      "quantity": "subloop2_flow",
+      "unit": "gpm",
+      "determined_by": "name"
+    },
+    "SubLoop3-Coolant Return Temp [(deg C)]": {
+      "quantity": "subloop3_return_temperature",
+      "unit": "C",
+      "determined_by": "name"
+    },
+    "SubLoop3-Coolant FLow [(gpm)]": {
+      "quantity": "subloop3_flow",
+      "unit": "gpm",
+      "determined_by": "name"
+    },
+    "Frontier Compute Power [(MW)]": {
+      "quantity": "it_power",
+      "unit": "MW",
+      "determined_by": "name"
+    }
+  },
+  "candidates": {
+    "loops": {
+      "subloop1": {
+        "return": [
+          "SubLoop1-Coolant Return Temp [(deg C)]"
+        ],
+        "flow": [
+          "SubLoop1-Coolant FLow [(gpm)]"
+        ]
+      },
+      "subloop2": {
+        "return": [
+          "SubLoop2-Coolant Return Temp [(deg C)]"
+        ],
+        "flow": [
+          "SubLoop2-Coolant FLow [(gpm)]"
+        ]
+      },
+      "subloop3": {
+        "return": [
+          "SubLoop3-Coolant Return Temp [(deg C)]"
+        ],
+        "flow": [
+          "SubLoop3-Coolant FLow [(gpm)]"
+        ]
+      }
+    },
+    "it_power": [
+      [
+        1,
+        "SubLoop1_WasteHeat [(MW)]"
+      ],
+      [
+        1,
+        "SubLoop2_WasteHeat [(MW)]"
+      ],
+      [
+        1,
+        "SubLoop3_WasteHeat [(MW)]"
+      ],
+      [
+        1,
+        "Overall_WasteHeat [(MW)]"
+      ],
+      [
+        4,
+        "Frontier Compute Power [(MW)]"
+      ],
+      [
+        4,
+        "Frontier Facility accessory Power [(MW)]"
+      ],
+      [
+        4,
+        "Frontier Total Power [(MW)]"
+      ],
+      [
+        1,
+        "Power Usage Effectiveness [-]"
+      ]
+    ],
+    "unassigned": [
+      "Overall-average Coolant Return Temp [(deg C)]",
+      "Overall Coolant Supply Temp [(deg C)]",
+      "Overall Coolant FLow [(gpm)]"
+    ]
+  },
+  "problems": []
+}

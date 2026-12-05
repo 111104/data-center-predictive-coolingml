@@ -1,0 +1,332 @@
+{
+  "created_at": "2026-12-03T18:30:07",
+  "run_mode": "FULL",
+  "publication_ready": true,
+  "local_mirror_used": false,
+  "cfg_hash": "5cf3b6826b",
+  "config": {
+    "project": "IEEE_DG2027 / M1_MIT_SuperCloud",
+    "notebook": "M1_MIT_SuperCloud_LSTM_GRU_TCN.ipynb",
+    "notebook_version": "1.2.0",
+    "run_mode": "FULL",
+    "dataset": {
+      "bucket_url": "https://mit-supercloud-dataset.s3.amazonaws.com",
+      "release_prefix": "datacenter-challenge/202201/",
+      "license": "CC BY-NC-ND 4.0",
+      "citation": "Samsi et al., The MIT Supercloud Dataset, IEEE HPEC 2021, doi:10.1109/HPEC49654.2021.9622850",
+      "registry": "https://registry.opendata.aws/dcc/"
+    },
+    "subsample": {
+      "seed": 2026,
+      "require_gpu": true,
+      "single_node_only": true,
+      "min_duration_h": 2.0,
+      "max_duration_h": 24.0,
+      "min_file_MB": 1.0,
+      "max_file_MB": 80.0,
+      "n_jobs": {
+        "SMOKE": 12,
+        "PILOT": 80,
+        "FULL": 240
+      },
+      "stratify_by": "month",
+      "max_download_GB": {
+        "SMOKE": 0.5,
+        "PILOT": 3.0,
+        "FULL": 8.0
+      }
+    },
+    "signal": {
+      "preferred_target": "power_W",
+      "fallback_target": "util_pct",
+      "min_valid_fraction": 0.9,
+      "resample_s": 30,
+      "max_ffill_steps": 2,
+      "trim_start_min": 2.0
+    },
+    "task": {
+      "horizons_min": [
+        1,
+        5,
+        10
+      ],
+      "lookback_min": 10,
+      "target_mode": "delta",
+      "common_origins_across_horizons": true,
+      "ridge_lags_min": [
+        0,
+        0.5,
+        1,
+        2,
+        3,
+        5,
+        7,
+        10
+      ]
+    },
+    "split": {
+      "fractions": [
+        0.7,
+        0.15,
+        0.15
+      ],
+      "purge_crossing_jobs": true
+    },
+    "models": [
+      "Persistence",
+      "Ridge",
+      "LSTM",
+      "GRU",
+      "TCN"
+    ],
+    "regimes": {
+      "idle_util_pct": 5.0,
+      "high_util_pct": 80.0,
+      "transition_quantile": 0.8,
+      "posthoc_change_quantile": 0.9
+    },
+    "stats": {
+      "n_boot": 5000,
+      "boot_seed": 7,
+      "alpha": 0.05,
+      "r2_delta_min_std": 1.0
+    },
+    "default_hp": {
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "batch_size": 128,
+      "hidden_size": 64,
+      "num_layers": 1,
+      "dropout": 0.1,
+      "weight_decay": 0.0001,
+      "tcn_channels": 64,
+      "tcn_levels": 5,
+      "tcn_kernel": 3
+    },
+    "train": {
+      "grad_clip": 1.0,
+      "scheduler": "plateau",
+      "sched_factor": 0.5,
+      "sched_patience": 3,
+      "min_lr": 1e-06,
+      "loss": "huber",
+      "huber_delta": 1.0,
+      "eval_batch_size": 4096,
+      "latency_reps": 200,
+      "latency_warmup": 20
+    },
+    "search": {
+      "lr": [
+        0.0001,
+        0.003
+      ],
+      "weight_decay": [
+        1e-06,
+        0.001
+      ],
+      "dropout": [
+        0.0,
+        0.3
+      ],
+      "hidden_size": [
+        32,
+        64,
+        128
+      ],
+      "num_layers": [
+        1,
+        2
+      ],
+      "batch_size": [
+        64,
+        128,
+        256
+      ],
+      "tcn_channels": [
+        32,
+        64,
+        128
+      ],
+      "tcn_levels": [
+        3,
+        4,
+        5
+      ],
+      "tcn_kernel": [
+        2,
+        3,
+        5
+      ],
+      "sampler_seed": 42
+    },
+    "modes": {
+      "SMOKE": {
+        "max_epochs": 2,
+        "patience": 2,
+        "seeds": [
+          0
+        ],
+        "n_trials": 0,
+        "max_windows": {
+          "train": 4096,
+          "val": 1024,
+          "test": 1024
+        }
+      },
+      "PILOT": {
+        "max_epochs": 15,
+        "patience": 5,
+        "seeds": [
+          0
+        ],
+        "n_trials": 0,
+        "max_windows": null
+      },
+      "FULL": {
+        "max_epochs": 50,
+        "patience": 8,
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n_trials": 12,
+        "tune_max_epochs": 20,
+        "tune_patience": 5,
+        "max_windows": null
+      }
+    }
+  },
+  "environment": {
+    "torch": "2.14.1+cu130",
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "device": "cuda",
+    "gpu_name": "Tesla T4",
+    "gpu_memory_GB": 15.64
+  },
+  "slurm_summary": {
+    "n_jobs": 395914,
+    "n_gpu_jobs": 99344,
+    "period_start": "2021-01-05 00:24:57",
+    "period_end": "2021-10-01 15:12:11",
+    "gpu_jobs_by_n_gpu": {
+      "1.0": 78111,
+      "2.0": 18860,
+      "3.0": 23,
+      "4.0": 1593,
+      "5.0": 6,
+      "6.0": 37,
+      "7.0": 4,
+      "8.0": 253,
+      "10.0": 23,
+      "12.0": 29,
+      "14.0": 71,
+      "16.0": 254,
+      "32.0": 15,
+      "64.0": 18,
+      "128.0": 17,
+      "256.0": 11,
+      "364.0": 7,
+      "384.0": 2,
+      "392.0": 3,
+      "416.0": 3,
+      "424.0": 4
+    },
+    "gpu_job_duration_h_quantiles": {
+      "0.1": 0.189,
+      "0.25": 0.513,
+      "0.5": 2.336,
+      "0.75": 8.072,
+      "0.9": 24.001,
+      "0.99": 137.862
+    }
+  },
+  "gpu_inventory": {
+    "n_files": 109946,
+    "total_GB": 2436.9,
+    "n_distinct_jobs": 98176,
+    "size_MB_quantiles": {
+      "0.1": 0.39,
+      "0.5": 3.7,
+      "0.9": 46.13,
+      "0.99": 324.14
+    },
+    "jobs_matched_in_slurm_log": 109946
+  },
+  "data": {
+    "target": "power_W",
+    "unit": "W",
+    "resample_s": 30,
+    "lookback_steps": 20,
+    "horizon_steps": {
+      "1": 2,
+      "5": 10,
+      "10": 20
+    },
+    "n_jobs": {
+      "train": 167,
+      "val": 36,
+      "test": 37
+    },
+    "n_purged_jobs": 0,
+    "split_bounds": {
+      "t1": "2021-08-05 21:59:23",
+      "t2": "2021-09-20 00:13:36"
+    },
+    "features": [
+      "y",
+      "util_pct",
+      "memutil_pct",
+      "mem_used_GiB",
+      "temp_max_C",
+      "n_gpu",
+      "log_t_since_start",
+      "hour_sin",
+      "hour_cos"
+    ],
+    "n_windows": {
+      "1": {
+        "train": 145573,
+        "val": 25767,
+        "test": 24648
+      },
+      "5": {
+        "train": 145573,
+        "val": 25767,
+        "test": 24648
+      },
+      "10": {
+        "train": 145573,
+        "val": 25767,
+        "test": 24648
+      }
+    },
+    "degenerate_features": [],
+    "max_abs_scaled_input": {
+      "train": 5.230725288391113,
+      "val": 5.14724588394165,
+      "test": 3.7335257530212402
+    },
+    "target_imputed_in_inputs_fraction": 0.0
+  },
+  "leakage_checks_passed": true,
+  "selected_jobs_file": "/content/drive/MyDrive/IEEE_DG2027/M1_MIT_SuperCloud/data/raw/selected_jobs_FULL_5cf3b6826b.csv",
+  "notes": [
+    "Only temperature-relevant workload forecasting (GPU power/utilization) is evaluated here.",
+    "Integration with M2 (thermal prediction) is not tested in this notebook.",
+    "Dataset licence CC BY-NC-ND 4.0: derived data are not redistributed."
+  ],
+  "figures": [
+    "fig_actual_vs_predicted_h5.png",
+    "fig_actual_vs_predicted_h5.pdf",
+    "fig_mae_rmse_comparison.png",
+    "fig_mae_rmse_comparison.pdf",
+    "fig_loss_curves_h5.png",
+    "fig_loss_curves_h5.pdf",
+    "fig_rmse_by_utilization_h5.png",
+    "fig_rmse_by_utilization_h5.pdf"
+  ]
+}

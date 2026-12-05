@@ -1,0 +1,56 @@
+{
+  "target": "power_W",
+  "unit": "W",
+  "resample_s": 30,
+  "lookback_steps": 20,
+  "horizon_steps": {
+    "1": 2,
+    "5": 10,
+    "10": 20
+  },
+  "n_jobs": {
+    "train": 167,
+    "val": 36,
+    "test": 37
+  },
+  "n_purged_jobs": 0,
+  "split_bounds": {
+    "t1": "2021-08-05 21:59:23",
+    "t2": "2021-09-20 00:13:36"
+  },
+  "features": [
+    "y",
+    "util_pct",
+    "memutil_pct",
+    "mem_used_GiB",
+    "temp_max_C",
+    "n_gpu",
+    "log_t_since_start",
+    "hour_sin",
+    "hour_cos"
+  ],
+  "n_windows": {
+    "1": {
+      "train": 145573,
+      "val": 25767,
+      "test": 24648
+    },
+    "5": {
+      "train": 145573,
+      "val": 25767,
+      "test": 24648
+    },
+    "10": {
+      "train": 145573,
+      "val": 25767,
+      "test": 24648
+    }
+  },
+  "degenerate_features": [],
+  "max_abs_scaled_input": {
+    "train": 5.230725288391113,
+    "val": 5.14724588394165,
+    "test": 3.7335257530212402
+  },
+  "target_imputed_in_inputs_fraction": 0.0
+}

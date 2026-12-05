@@ -1,0 +1,14 @@
+# Versions recorded by the FULL runs in Google Colab (NVIDIA Tesla T4, CUDA 13.0, Python 3.13.16).
+# Sources: results/M1/environment.json and results/M2/experiment_metadata.json ("environment").
+# torch, numpy, pandas and scikit-learn were recorded identically by M1 and M2.
+torch==2.14.1        # FULL runs used the CUDA 13.0 build (2.14.1+cu130); install the build matching your CUDA
+numpy==2.4.6
+pandas==2.2.3
+scikit-learn==1.6.1
+# Recorded by the M1 run only (same Colab runtime image); not recorded by M2:
+optuna==5.1.0
+matplotlib==3.10.0
+requests==2.32.4
+# Used by M2 to read the Frontier .xlsx file; version not recorded by the runs:
+openpyxl
+# Used by scripts/verify_config_hash.py when run outside Colab (imports of the first notebook cells): none beyond the above.

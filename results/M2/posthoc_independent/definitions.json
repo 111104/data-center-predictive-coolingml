@@ -1,0 +1,11 @@
+{
+ "power_column": "Frontier Compute Power [(MW)] (IT power of the compute system)",
+ "temperature": "flow-weighted return temperature T_w = sum_i F_i*T_ret,i / sum_i F_i over SubLoop1-3",
+ "step": "10 min (timestamps rounded to the nearest 10 min; duplicates averaged)",
+ "changes": "dP = P(t+k) - P(t), dT = T_w(t+k) - T_w(t), k = 1, 3, 6 steps (10, 30, 60 min)",
+ "splits": "train 2023-01-01..2023-08-31 23:59:59, validation 2023-09-01..2023-10-31 23:59:59, test 2023-11-01..2023-12-31",
+ "valid_step": "P, all three flows and return temperatures present (RAW: never filled); every flow > 0; temperatures within 0-100 degC; not a stop",
+ "stop": "any sub-loop flow < 5 % of its median, or total flow < 5 % of its median, or P <= 0",
+ "valid_pair": "t and t+k both valid, all steps between them valid (same continuous run), and t, t+k in the same split",
+ "method": "Pearson r (primary) on all valid t ('overlapping'); sensitivity: non-overlapping t on a k-step grid; Spearman reported as a secondary check; nominal Fisher-z 95% CI ignores autocorrelation"
+}

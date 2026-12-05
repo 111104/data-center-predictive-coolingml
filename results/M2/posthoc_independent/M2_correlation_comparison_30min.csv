@@ -1,0 +1,7 @@
+source,split,pearson_r_recomputed,earlier_value,abs_difference,n_pairs,agrees_to_0.01
+RAW,train,0.546,0.546,0.0,32092,True
+RAW,validation,0.1127,0.113,0.0003,8713,True
+RAW,test,-0.0233,-0.023,0.0003,8781,True
+GRID,train,0.546,0.546,0.0,32092,True
+GRID,validation,0.1127,0.113,0.0003,8713,True
+GRID,test,-0.0233,-0.023,0.0003,8781,True

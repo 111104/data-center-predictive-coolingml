@@ -1,0 +1,12 @@
+{
+  "n_files": 109946,
+  "total_GB": 2436.9,
+  "n_distinct_jobs": 98176,
+  "size_MB_quantiles": {
+    "0.1": 0.39,
+    "0.5": 3.7,
+    "0.9": 46.13,
+    "0.99": 324.14
+  },
+  "jobs_matched_in_slurm_log": 109946
+}

@@ -1,0 +1,43 @@
+{
+  "tuning_variant": [
+    "B"
+  ],
+  "trials_per_study": [
+    12
+  ],
+  "runs_using_other_hp_than_tuned": [],
+  "n_test_identical_per_horizon": {
+    "10": [
+      8767
+    ],
+    "30": [
+      8767
+    ],
+    "60": [
+      8767
+    ]
+  },
+  "identical_test_windows_all_runs": {
+    "10": true,
+    "30": true,
+    "60": true
+  },
+  "early_stopped_runs": 135,
+  "best_epoch_le_epochs_run": true,
+  "seed_std_positive": true,
+  "train_deep_reads_test": false,
+  "tuning_objective_reads_test": false,
+  "param_count_C_gt_B": true,
+  "leakage_checks_passed": true,
+  "optuna_studies": {
+    "LSTM_h10_B": 12,
+    "GRU_h10_B": 12,
+    "TCN_h10_B": 12,
+    "LSTM_h30_B": 12,
+    "GRU_h30_B": 12,
+    "TCN_h30_B": 12,
+    "LSTM_h60_B": 12,
+    "GRU_h60_B": 12,
+    "TCN_h60_B": 12
+  }
+}

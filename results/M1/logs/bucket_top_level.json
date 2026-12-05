@@ -1,0 +1,15 @@
+{
+  "top_level_files": {
+    "datacenter-challenge/202201/LICENSE": 285,
+    "datacenter-challenge/202201/README.md": 7616,
+    "datacenter-challenge/202201/labelled_job_stats.csv": 339,
+    "datacenter-challenge/202201/labelled_jobids.csv": 82332,
+    "datacenter-challenge/202201/node-data.csv": 2274303873,
+    "datacenter-challenge/202201/slurm-log.csv": 103165427,
+    "datacenter-challenge/202201/tres-mapping.txt": 111
+  },
+  "top_level_folders": [
+    "datacenter-challenge/202201/cpu/",
+    "datacenter-challenge/202201/gpu/"
+  ]
+}

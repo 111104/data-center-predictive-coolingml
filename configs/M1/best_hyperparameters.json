@@ -1,0 +1,150 @@
+{
+  "mode": "FULL",
+  "cfg_hash": "5cf3b6826b",
+  "best": {
+    "LSTM_h1": {
+      "hp": {
+        "optimizer": "AdamW",
+        "lr": 0.00252126790477792,
+        "batch_size": 256,
+        "hidden_size": 128,
+        "num_layers": 2,
+        "dropout": 0.24251920443493832,
+        "weight_decay": 0.0007886714129990489,
+        "tcn_channels": 64,
+        "tcn_levels": 5,
+        "tcn_kernel": 3
+      },
+      "val_rmse": 15.405010199602613,
+      "n_trials": 12
+    },
+    "GRU_h1": {
+      "hp": {
+        "optimizer": "AdamW",
+        "lr": 0.002044187835249379,
+        "batch_size": 128,
+        "hidden_size": 32,
+        "num_layers": 1,
+        "dropout": 0.035878273781490506,
+        "weight_decay": 2.6100256506134754e-05,
+        "tcn_channels": 64,
+        "tcn_levels": 5,
+        "tcn_kernel": 3
+      },
+      "val_rmse": 15.600770503976467,
+      "n_trials": 12
+    },
+    "TCN_h1": {
+      "hp": {
+        "optimizer": "AdamW",
+        "lr": 0.0009519754482692679,
+        "batch_size": 256,
+        "hidden_size": 64,
+        "num_layers": 1,
+        "dropout": 0.15602040635334324,
+        "weight_decay": 8.61257919259488e-06,
+        "tcn_channels": 64,
+        "tcn_levels": 4,
+        "tcn_kernel": 5
+      },
+      "val_rmse": 15.162850838591826,
+      "n_trials": 12
+    },
+    "LSTM_h5": {
+      "hp": {
+        "optimizer": "AdamW",
+        "lr": 0.00252126790477792,
+        "batch_size": 256,
+        "hidden_size": 128,
+        "num_layers": 2,
+        "dropout": 0.24251920443493832,
+        "weight_decay": 0.0007886714129990489,
+        "tcn_channels": 64,
+        "tcn_levels": 5,
+        "tcn_kernel": 3
+      },
+      "val_rmse": 13.721517728163535,
+      "n_trials": 12
+    },
+    "GRU_h5": {
+      "hp": {
+        "optimizer": "AdamW",
+        "lr": 0.0018481293729963862,
+        "batch_size": 256,
+        "hidden_size": 128,
+        "num_layers": 2,
+        "dropout": 0.2658282126180281,
+        "weight_decay": 0.0007184312379128959,
+        "tcn_channels": 64,
+        "tcn_levels": 5,
+        "tcn_kernel": 3
+      },
+      "val_rmse": 13.383306736091818,
+      "n_trials": 12
+    },
+    "TCN_h5": {
+      "hp": {
+        "optimizer": "AdamW",
+        "lr": 0.0019678298913111845,
+        "batch_size": 256,
+        "hidden_size": 64,
+        "num_layers": 1,
+        "dropout": 0.25037270217403057,
+        "weight_decay": 6.515988759205926e-05,
+        "tcn_channels": 64,
+        "tcn_levels": 4,
+        "tcn_kernel": 3
+      },
+      "val_rmse": 14.07043791917046,
+      "n_trials": 12
+    },
+    "LSTM_h10": {
+      "hp": {
+        "optimizer": "AdamW",
+        "lr": 0.00012863908101989929,
+        "batch_size": 64,
+        "hidden_size": 128,
+        "num_layers": 1,
+        "dropout": 0.03476071785753891,
+        "weight_decay": 1.1895896737553539e-05,
+        "tcn_channels": 64,
+        "tcn_levels": 5,
+        "tcn_kernel": 3
+      },
+      "val_rmse": 15.94191423004532,
+      "n_trials": 12
+    },
+    "GRU_h10": {
+      "hp": {
+        "optimizer": "AdamW",
+        "lr": 0.00012863908101989929,
+        "batch_size": 64,
+        "hidden_size": 128,
+        "num_layers": 1,
+        "dropout": 0.03476071785753891,
+        "weight_decay": 1.1895896737553539e-05,
+        "tcn_channels": 64,
+        "tcn_levels": 5,
+        "tcn_kernel": 3
+      },
+      "val_rmse": 15.473088513919759,
+      "n_trials": 12
+    },
+    "TCN_h10": {
+      "hp": {
+        "optimizer": "AdamW",
+        "lr": 0.0007896186801026692,
+        "batch_size": 128,
+        "hidden_size": 64,
+        "num_layers": 1,
+        "dropout": 0.019515477895583853,
+        "weight_decay": 3.247673570627449e-06,
+        "tcn_channels": 128,
+        "tcn_levels": 5,
+        "tcn_kernel": 3
+      },
+      "val_rmse": 15.824163132413137,
+      "n_trials": 12
+    }
+  }
+}

@@ -1,0 +1,40 @@
+group,definition,count,abs_diff_to_ref
+time,raw timestamp step != 10 min (incl. ms jitter),519,384
+time,raw timestamp step != 10 min (tolerance 1 s),51,84
+time,raw timestamp gap > 1.5 x 10 min,51,84
+time,raw timestamp gap > 2 x 10 min,40,95
+time,raw timestamp gap > 3 x 10 min,38,97
+time,raw timestamp gap > 6 x 10 min,38,97
+time,raw timestamp gap > 36 x 10 min,36,99
+time,missing-step runs on regular grid (report),51,84
+time,missing-step runs longer than 1 steps,40,95
+time,missing-step runs longer than 2 steps,38,97
+time,missing-step runs longer than 6 steps,37,98
+time,missing-step runs longer than 36 steps,30,105
+stop,stop periods (starts),1,134
+stop,stop rows,125,10
+stop,subloop1_F == 0: periods (starts),1,134
+stop,subloop1_F == 0: rows,125,10
+stop,subloop2_F == 0: periods (starts),1,134
+stop,subloop2_F == 0: rows,125,10
+stop,subloop3_F == 0: periods (starts),3,132
+stop,subloop3_F == 0: rows,122,13
+target jump,|Δ target| > 5 °C per step,2084,1949
+target jump,|Δ target| > 8 °C per step,808,673
+target jump,|Δ target| > 10 °C per step,425,290
+target jump,|Δ target| > 12 °C per step,223,88
+target jump,|Δ target| > 15 °C per step,77,58
+target jump,|Δ target| > 20 °C per step,7,128
+loop jump,any loop return |ΔT| > 10 °C per step,1093,958
+loop jump,any loop return |ΔT| > 15 °C per step,288,153
+loop jump,any loop return |ΔT| > 20 °C per step,87,48
+loop jump,any loop return |ΔT| > 25 °C per step,26,109
+loop jump,any loop return |ΔT| > 30 °C per step,2,133
+supply jump,supply |ΔT| > 2 °C per step,167,32
+supply jump,supply |ΔT| > 3 °C per step,27,108
+supply jump,supply |ΔT| > 5 °C per step,4,131
+power jump,|Δ IT power| > 2 MW per step,6142,6007
+power jump,|Δ IT power| > 5 MW per step,1253,1118
+power jump,|Δ IT power| > 10 MW per step,94,41
+low value,target < 10 °C (rows),17,118
+low value,target < 20 °C (rows),363,228

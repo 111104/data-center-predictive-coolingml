@@ -1,0 +1,48 @@
+{
+  "mode": "FULL",
+  "env": {
+    "torch": "2.14.1+cu130",
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "device": "cuda",
+    "gpu_name": "Tesla T4",
+    "gpu_memory_GB": 15.64
+  },
+  "shape_LSTM": {
+    "input": [
+      8,
+      20,
+      9
+    ],
+    "output": [
+      8
+    ],
+    "params": 23425
+  },
+  "shape_GRU": {
+    "input": [
+      8,
+      20,
+      9
+    ],
+    "output": [
+      8
+    ],
+    "params": 18625
+  },
+  "shape_TCN": {
+    "input": [
+      8,
+      20,
+      9
+    ],
+    "output": [
+      8
+    ],
+    "params": 117825
+  },
+  "tcn_causal": true,
+  "window_gather_ok": true,
+  "resume_ok": true,
+  "gpu_memory": "alloc=0.03GB peak=0.16GB"
+}

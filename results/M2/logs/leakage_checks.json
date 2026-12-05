@@ -1,0 +1,40 @@
+{
+  "h10": {
+    "train_targets_before_val_inputs": true,
+    "val_targets_before_test_inputs": true,
+    "target_time_minus_origin_equals_h": true,
+    "window_fully_contiguous": true,
+    "window_single_segment": true,
+    "window_single_split": true,
+    "targets_measured_not_imputed": true
+  },
+  "h30": {
+    "train_targets_before_val_inputs": true,
+    "val_targets_before_test_inputs": true,
+    "target_time_minus_origin_equals_h": true,
+    "window_fully_contiguous": true,
+    "window_single_segment": true,
+    "window_single_split": true,
+    "targets_measured_not_imputed": true
+  },
+  "h60": {
+    "train_targets_before_val_inputs": true,
+    "val_targets_before_test_inputs": true,
+    "target_time_minus_origin_equals_h": true,
+    "window_fully_contiguous": true,
+    "window_single_segment": true,
+    "window_single_split": true,
+    "targets_measured_not_imputed": true
+  },
+  "scaler_fit_rows_only_train": true,
+  "scaler_fit_last_time_before_val_start": true,
+  "no_future_columns_in_A_B": true,
+  "oracle_static_only_in_C": true,
+  "same_origins_for_all_variants": true,
+  "origins_hash": {
+    "h10": "e82dbcc4b7",
+    "h30": "e82dbcc4b7",
+    "h60": "e82dbcc4b7"
+  },
+  "ALL_PASSED": true
+}

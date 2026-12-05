@@ -1,0 +1,39 @@
+{
+  "Frontier2023": {
+    "time_column": "Date/Time [TimeStamp]",
+    "n_rows": 49869,
+    "n_unparseable_timestamps": 0,
+    "start": "2023-01-01 00:00:00",
+    "end": "2023-12-31 23:50:00",
+    "is_monotonic_increasing": true,
+    "n_duplicate_timestamps": 0,
+    "diff_top5": {
+      "0 days 00:10:00": 49349,
+      "0 days 00:10:00.005000": 228,
+      "0 days 00:09:59.995000": 188,
+      "0 days 00:20:00": 11,
+      "0 days 00:09:59.990000": 10
+    },
+    "numeric_columns": [
+      "SubLoop1-Coolant Return Temp [(deg C)]",
+      "SubLoop1-Coolant FLow [(gpm)]",
+      "SubLoop2-Coolant Return Temp [(deg C)]",
+      "SubLoop2-Coolant FLow [(gpm)]",
+      "SubLoop3-Coolant Return Temp [(deg C)]",
+      "SubLoop3-Coolant FLow [(gpm)]",
+      "Overall-average Coolant Return Temp [(deg C)]",
+      "Overall Coolant Supply Temp [(deg C)]",
+      "Overall Coolant FLow [(gpm)]",
+      "SubLoop1_WasteHeat [(MW)]",
+      "SubLoop2_WasteHeat [(MW)]",
+      "SubLoop3_WasteHeat [(MW)]",
+      "Overall_WasteHeat [(MW)]",
+      "Frontier Compute Power [(MW)]",
+      "Frontier Facility accessory Power [(MW)]",
+      "Frontier Total Power [(MW)]",
+      "Power Usage Effectiveness [-]"
+    ],
+    "non_numeric_values_coerced_to_nan": {},
+    "mode_diff": "0 days 00:10:00"
+  }
+}
