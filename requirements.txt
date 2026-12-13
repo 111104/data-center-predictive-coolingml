@@ -1,5 +1,5 @@
 # Versions recorded by the FULL runs in Google Colab (NVIDIA Tesla T4, CUDA 13.0, Python 3.13.16).
-# Sources: results/M1/environment.json and results/M2/experiment_metadata.json ("environment").
+# Sources: results/M1/logs/environment.json and results/M2/experiment_metadata.json ("environment").
 # torch, numpy, pandas and scikit-learn were recorded identically by M1 and M2.
 torch==2.14.1        # FULL runs used the CUDA 13.0 build (2.14.1+cu130); install the build matching your CUDA
 numpy==2.4.6
