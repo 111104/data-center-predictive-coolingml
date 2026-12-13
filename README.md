@@ -7,7 +7,7 @@ The study compares LSTM, GRU and TCN with persistence and ridge regression for t
 
 ## Modular forecasting architecture
 
-![Independent GPU power and coolant temperature forecasts with proposed monitoring and control modules](https://github.com/user-attachments/assets/12bb9bfb-487d-470b-b72b-123ad1a7c230)
+![Independent GPU power and coolant temperature forecasts with proposed monitoring and control modules](figures/fig_proposed_method.png)
 
 *Figure 1. M1 and M2 were evaluated independently on separate systems. The dashed connections, including M1 → M2, anomaly detection (M3), adaptive control (M4) and the IoT testbed, remain untested.*
 
