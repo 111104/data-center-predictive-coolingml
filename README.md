@@ -1,33 +1,23 @@
-# Evaluating Deep Time-Series Models for GPU Power and Liquid-Cooling Temperature Forecasting in Data Centers
+# Forecasting GPU Power and Coolant Temperature in High-Performance Computing Systems: Deep Time-Series Models versus Simple Baselines
 
-Reproducibility repository for the experiments of the master's thesis and the IEEE DG 2027 paper
-*"Evaluating Deep Time-Series Models for GPU Power and Liquid-Cooling Temperature Forecasting in Data Centers"*.
+Research code and saved FULL runs accompanying the IEEE DG 2027 manuscript.
+See [data access](#5-data-access) for the original datasets.
 
-The repository contains the final (FULL) Google Colab notebooks, their configurations, the result tables that
-the paper reports, and the scripts needed to verify them. It does **not** contain any raw or processed data from
-the source datasets (see [Data access](#data-access)).
+## 1. Modular forecasting architecture
 
-## 1. Research objective
+![Independent M1 and M2 forecasts and proposed downstream components](https://github.com/user-attachments/assets/12bb9bfb-487d-470b-b72b-123ad1a7c230)
 
-The study evaluates whether deep time-series models (LSTM, GRU, TCN) improve short-term forecasts over simple
-baselines (Persistence, ridge regression) for two quantities relevant to predictive liquid cooling of computing
-equipment:
+*Fig. 1. Modular forecasting architecture for computing systems. M1 and M2 were trained and evaluated independently on MIT SuperCloud and Frontier, respectively. The datasets were never combined. Dashed elements denote proposed components and connections that have not been implemented or evaluated.*
 
-| Module | Task | Dataset | Target | Horizons |
-|---|---|---|---|---|
-| **M1 — Workload Forecasting** | GPU node power | MIT SuperCloud (TX-Gaia, NVIDIA V100), 2021 | total GPU power of a node, W | 1, 5, 10 min |
-| **M2 — Thermal Prediction** | coolant return temperature | Frontier HPC & Facility Data, 2023 | flow-weighted return temperature of three cooling sub-loops, °C | 10, 30, 60 min |
+| Module | Task and scope | Status |
+|---|---|---|
+| M1 — GPU Power Forecasting | MIT SuperCloud TX-Gaia, 240 GPU jobs sampled every 30 s. Total node GPU power (W) at 1, 5 and 10 min. | Evaluated |
+| M2 — Coolant Temperature Forecasting | Frontier HPC & Facility Data, 49,869 observations at 10 min. Flow-weighted return temperature (°C) at 10, 30 and 60 min. | Evaluated |
+| M3 — Anomaly Detection | Forecast and sensor monitoring | Proposed, not evaluated |
+| M4 — Adaptive Control | Cooling control on a future IoT testbed | Proposed, not evaluated |
 
-**M1 and M2 are two independent experimental modules**, trained and evaluated on different public datasets from
-different systems and periods. The proposed integration, in which the M1 power forecast would become an input of
-M2, **has not been evaluated experimentally**. Pump control, water-saving effects, the anomaly-detection module
-(M3), the safe adaptive-control module (M4) and a physical IoT testbed are future work and are not implemented in
-this repository.
-
-![Proposed method](figures/fig_proposed_method.png)
-
-*Fig. 1. Proposed method. M1 and M2 (solid frame) were trained and evaluated in this work; the integrated
-framework, M3, M4 and the IoT testbed (dashed frames) are proposed and were not evaluated.*
+The M1 → M2 link and physical testbed remain untested. M2 uses Frontier power only.
+For print use the full page width. The earlier fig_proposed_method files and their drawing script are historical.
 
 ## 2. Forecasting protocol
 
@@ -41,14 +31,14 @@ Both modules use the same protocol:
   30, 60, 90 min; α ∈ {10⁻³, …, 10³} selected by validation MAE); LSTM and GRU (`torch.nn.LSTM` / `torch.nn.GRU`,
   1–2 layers); a temporal convolutional network (causal dilated `torch.nn.Conv1d` residual blocks, implemented in
   the notebooks).
-* **Ablation in M2:** variant A — no IT power; B — 2-h history of the compute power of Frontier (main,
+* **Ablation in M2:** variant A — no IT power; B — 12-sample history of the compute power of Frontier (main,
   deployable); C — B plus the actual future power at t+h and its mean over (t, t+h] (oracle, not deployable).
-* **Chronological split:** M1 — job level, by job start time (train jobs end before 2021-08-05, validation
-  2021-08-05 … 2021-09-19, test from 2021-09-20; jobs crossing a boundary are removed — none in FULL);
+* **Chronological split:** M1 — job level, by job start time (train jobs end by 2021-08-05 21:59:23, validation
+  through 2021-09-20 00:13:36, test from that boundary; jobs crossing a boundary are removed — none in FULL);
   M2 — calendar split of 2023 (Jan–Aug / Sep–Oct / Nov–Dec).
 * **Leakage control:** inputs filled forward by at most 2 steps, the target never filled; windows never cross a
   gap, a job or a split boundary; scalers fitted on training data only; one common set of forecast origins for
-  all models and horizons. All checks are executed automatically by the notebooks.
+  all models and horizons. See the saved leakage checks in each module’s logs.
 * **Hyperparameters:** Optuna (TPE, seed 42; MedianPruner), 12 trials per model and horizon, validation RMSE
   only (M2: tuned on variant B and reused for A and C).
 * **Training:** AdamW, Huber loss (δ = 1 on the standardized change), gradient clipping 1.0, ReduceLROnPlateau
@@ -117,10 +107,18 @@ Key observations (details in the paper):
 * The correlation between 30-min changes of IT power and return temperature is 0.546 (train), 0.113 (validation)
   and −0.023 (test), recomputed independently from the official raw file (`notebooks/M2_Posthoc_Validation.ipynb`, output in `results/M2/posthoc_independent/`).
 
+### Relative RMSE change versus persistence across operational regimes
+
+![Relative RMSE by regime](figures/fig2_regimes.svg)
+
+*Fig. 2. (a) M1, 10 min. Gray indicates realized large changes assessed post hoc. Error bars show ±1 SD across five neural network seeds. (b) M2 B, 60 min. Window shares are printed below each group. Negative values indicate lower RMSE.*
+
+At 60 min the three networks in M2 B improve overall squared loss versus Persistence (Holm p = 0.027 each). The evidence is preliminary because the test covers only two months. See the [audit and reproduction instructions](RESULTS_AUDIT.md) for the regime threshold discrepancy and the distinction between seed means and ensemble tests.
+
 ## 4. Repository structure
 
 ```text
-data-center-predictive-cooling-ml/
+data-center-predictive-coolingml/
 ├── README.md
 ├── notebooks/
 │   ├── M1_MIT_SuperCloud_LSTM_GRU_TCN.ipynb    # M1, FULL run (cfg_hash 5cf3b6826b)
@@ -134,14 +132,14 @@ data-center-predictive-cooling-ml/
 │   │        statistical_tests_job_clustered.csv, split_representativeness.csv, analysis_acf/, logs/ (protocol checks)
 │   └── M2/  metrics.csv, model_comparison.csv, analysis/ (A/B/C ablation, regimes, Diebold–Mariano and robust tests),
 │            posthoc_independent/ (output of M2_Posthoc_Validation.ipynb), logs/ (data quality, leakage checks)
-├── figures/  fig_proposed_method (Fig. 1), M1/ and M2/ figures written by the FULL runs (PNG and PDF)
-├── scripts/  verify_config_hash.py, make_architecture_figure.py
+├── figures/  fig1_modular_architecture.webp.b64 (original), fig2_regimes.svg, M1/ and M2/ figures written by the FULL runs (PNG and PDF)
+├── scripts/  verify_config_hash.py, plot_fig2.py, make_architecture_figure.py (legacy)
 ├── requirements.txt
 ├── .gitignore
 └── CITATION.cff
 ```
 
-Notebook outputs were cleared before publication; all reported numbers are in `results/`.
+Notebook outputs were cleared before publication; saved summaries are in `results/`.
 
 ## 5. Data access
 
@@ -161,18 +159,10 @@ The source data are **not** redistributed here. Obtain them from the official pr
 
 ## 6. Running the notebooks in Google Colab
 
-1. Open a notebook from `notebooks/` in Google Colab and select a GPU runtime (the FULL runs used an NVIDIA T4).
-2. Run the first cell. Outputs are written to Google Drive under the default base directories
-   `/content/drive/MyDrive/IEEE_DG2027/M1_MIT_SuperCloud` and `/content/drive/MyDrive/IEEE_DG2027/M2_Frontier`.
-   To use another location, set the environment variables `M1_BASE_DIR` / `M2_BASE_DIR` before running.
-3. M2 expects the Frontier file at `<M2_BASE_DIR>/data/raw/Frontier HPC & Facility Data.xlsx` (download it from
-   figshare). M1 downloads the selected MIT SuperCloud files itself (about 8 GB at most in FULL).
-4. Select the mode in the first code cell: `RUN_MODE = "SMOKE"` (seconds, pipeline check), `"PILOT"` (one seed, no
-   tuning) or `"FULL"` (the configuration of the paper). Only FULL results are used in the paper; each mode and
-   configuration writes to its own folders, so results are never mixed.
-5. **Run all.** The M1 FULL run (tuning and five seeds) took about 1.5 h of computation on a T4.
-   Runs are resumable: after a disconnection, run all again
-   and finished Optuna trials and training runs are skipped.
+1. Open the M1 or M2 training notebook in Colab with a GPU. Before running the first code cell, choose RUN_MODE. Both notebooks define SMOKE (two epochs maximum), PILOT (15 maximum) and FULL (50 maximum). The first two use seed 0 without tuning. Only FULL corresponds to the manuscript.
+2. Authorize Drive mounting. Defaults under MyDrive/IEEE_DG2027 are M1_MIT_SuperCloud and M2_Frontier. Set M1_BASE_DIR or M2_BASE_DIR in the environment before initialization to override them. Use separate roots for distinct configurations since summary files can share mode-level paths.
+3. M1 retrieves Slurm and job telemetry from AWS (8 GB FULL budget). M2 checks data/raw/Frontier HPC & Facility Data.xlsx under its base directory, attempts a figshare download if absent or invalid and verifies MD5. A manual v4 copy can be placed there before running.
+4. Run all cells in order. After disconnecting, restore the same Drive root, mode and configuration. Both trainers use saved checkpoints and run markers. Optuna counts completed and pruned trials toward the budget. Preserve the study database, logs, checkpoints and predictions together. Interrupted trials may need to restart. These are code paths reviewed here, without an end-to-end Colab rerun.
 
 ## 7. Reproducing the paper's numbers
 
@@ -183,16 +173,27 @@ The source data are **not** redistributed here. Obtain them from the official pr
   python scripts/verify_config_hash.py notebooks/M2_Frontier_Research_FromScratch.ipynb  # cfg_hash=e00a4ce782
   ```
 
-  A matching hash means that the notebook configuration is identical to the one that produced `results/`.
-* **Full reproduction:** run the two notebooks in FULL mode (Section 6). The notebooks write the tables in
-  `results/` and the figures in `figures/`, including the regime analysis and the statistical tests.
+  A match checks the hashed configuration only. It does not verify data, code or training outcomes.
+* **Full reproduction:** run the two notebooks in FULL mode (Section 6). Compare the resulting Drive exports with the archived tables.
 * **Post-hoc validation:** `notebooks/M2_Posthoc_Validation.ipynb` recomputes the load–temperature correlations
   from the raw file and the A/B and A/C seed comparisons from `metrics.csv`, without training.
-* **Fig. 1:** `python scripts/make_architecture_figure.py` (requires `rsvg-convert` for the PDF/PNG export).
+* **Fig. 1** uses the supplied artwork. The PNG above is a GitHub attachment. To restore the original WebP and export the PNG locally with Python and Pillow, run from the repository root:
+
+  ```python
+  import base64
+  from pathlib import Path
+  from PIL import Image
+
+  source = Path("figures/fig1_modular_architecture.webp")
+  source.write_bytes(base64.b64decode(Path(str(source) + ".b64").read_bytes()))
+  Image.open(source).save(source.with_suffix(".png"))
+  ```
+
+* **Fig. 2** — Run `python scripts/plot_fig2.py` for the 300 dpi PNG and SVG. [PNG preview](https://github.com/user-attachments/assets/9d02c275-c95f-468a-90ea-63965393e338) · [Vector artwork](figures/fig2_regimes.svg).
 
 ## 8. Software environment
 
-Recorded by the FULL runs (`results/M1/environment.json`, `results/M2/experiment_metadata.json`): Python 3.13.16,
+Recorded by the FULL runs (`results/M1/logs/environment.json`, `results/M2/experiment_metadata.json`): Python 3.13.16,
 PyTorch 2.14.1 + CUDA 13.0, NumPy 2.4.6, pandas 2.2.3, scikit-learn 1.6.1 (both modules); Optuna 5.1.0 and
 matplotlib 3.10.0 (recorded by M1); NVIDIA Tesla T4. See `requirements.txt`.
 
@@ -204,14 +205,14 @@ matplotlib 3.10.0 (recorded by M1); NVIDIA Tesla T4. See `requirements.txt`.
   coupling weakens from train to test), which favours Persistence.
 * M1 statistics treat test jobs as independent; M2 p-values rest on one two-month test period and are
   preliminary.
-* The integration M1 → M2, pump control, water-consumption effects, M3, M4 and the IoT testbed were not evaluated.
+* The integration M1 → M2, pump control, water and energy savings, M3, M4 and the IoT testbed were not evaluated.
 
 ## 10. Authors
 
-* **M. G. Zhartybayeva**, Ph.D., Associate Professor — L. N. Gumilyov Eurasian National University, Astana,
-  Kazakhstan. ORCID: *to be added*.
-* **A. K. Arap**, Master's student — L. N. Gumilyov Eurasian National University, Astana, Kazakhstan.
-  ORCID: *to be added*.
+1. **A.K. Arap (Akniet Arap)** — lead researcher and first author. [ORCID 0009-0001-4239-8876](https://orcid.org/0009-0001-4239-8876)
+2. **M.G. Zhartybayeva** — second author. [ORCID 0000-0002-3987-9353](https://orcid.org/0000-0002-3987-9353)
+
+L.N. Gumilyov Eurasian National University, Astana, Kazakhstan
 
 ## Licence
 
