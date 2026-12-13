@@ -1,15 +1,17 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite it as below."
-title: "Evaluating Deep Time-Series Models for GPU Power and Liquid-Cooling Temperature Forecasting in Data Centers — reproducibility repository"
+title: "Forecasting GPU Power and Coolant Temperature in High-Performance Computing Systems: Deep Time-Series Models versus Simple Baselines"
 type: software
 authors:
-  - family-names: Zhartybayeva
-    given-names: M. G.
-    affiliation: "L. N. Gumilyov Eurasian National University, Astana, Kazakhstan"
   - family-names: Arap
-    given-names: A. K.
-    affiliation: "L. N. Gumilyov Eurasian National University, Astana, Kazakhstan"
-repository-code: "https://github.com/111104/data-center-predictive-cooling-ml"
+    given-names: A.K.
+    affiliation: "L.N. Gumilyov Eurasian National University, Astana, Kazakhstan"
+    orcid: "https://orcid.org/0009-0001-4239-8876"
+  - family-names: Zhartybayeva
+    given-names: M.G.
+    affiliation: "L.N. Gumilyov Eurasian National University, Astana, Kazakhstan"
+    orcid: "https://orcid.org/0000-0002-3987-9353"
+repository-code: "https://github.com/111104/data-center-predictive-coolingml"
 keywords:
   - time-series forecasting
   - LSTM
