@@ -1,4 +1,4 @@
-# Forecasting GPU Power and Coolant Temperature in High-Performance Computing Systems: Deep Time-Series Models versus Simple Baselines
+# GPU Power and Coolant Temperature Forecasting in HPC Systems
 
 **A.K. Arap** ([ORCID 0009-0001-4239-8876](https://orcid.org/0009-0001-4239-8876)) · **M.G. Zhartybayeva** ([ORCID 0000-0002-3987-9353](https://orcid.org/0000-0002-3987-9353))<br>
 L.N. Gumilyov Eurasian National University, Astana, Kazakhstan · IEEE DG 2027 manuscript
